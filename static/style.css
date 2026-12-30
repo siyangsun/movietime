@@ -37,6 +37,8 @@ nav a[aria-current], button[aria-pressed="true"] { background: var(--primary); b
 
 .time { display: inline-block; font-size: .875rem; text-decoration: none; color: #fff; background: var(--secondary); border-radius: 12px; padding: .2rem .6rem; margin: .15rem; white-space: nowrap; }
 .time[href]:hover { background: var(--primary); }
+.time .event { font-weight: bold; color: #ffe2b8; }
+.time.sold-out .event { color: var(--warning); }
 .time.sold-out { background: var(--border); color: var(--text); }
 
 .day h2 { margin: 1.25rem 0 .5rem; }

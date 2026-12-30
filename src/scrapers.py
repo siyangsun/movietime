@@ -41,24 +41,78 @@ def split_title(raw):
     return title, ', '.join(formats)
 
 
+# --- Event tags, shared by every theater --------------------------------------
+
+EVENTS = {'Q&A': r'Q\s?&\s?A', 'Intro': r'\b(?:introduced by|introduction (?:by|from)|extended intro)\b',
+          'Special': r'\bspecial (?:screening|event)\b'}
+MONTHS = ('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec')
+# The \w* tails forgive typos such as "Januarty".
+MONTH_DAY = (r'\b(jan\w*|feb\w*|mar(?:ch)?|apr\w*|may|june?|july?|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)'
+             r'\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b')
+
+
+def nearest_date(month, number, around):
+    """The year that puts month/number closest to `around` (None if no such date)."""
+    options = []
+    for year in (around.year - 1, around.year, around.year + 1):
+        try:
+            options.append(date(year, month, number))
+        except ValueError:
+            pass
+    return min(options, key=lambda d: abs(d - around), default=None)
+
+
+def event_tags(text, day):
+    """Tags from a free-text note that apply on `day`.
+
+    A note naming dates only counts on those dates ("through 12/31": up to then).
+    """
+    tags = [tag for tag, pattern in EVENTS.items() if re.search(pattern, text, re.I)]
+    if not tags:
+        return []
+    named = [(MONTHS.index(m[:3].lower()) + 1, int(n)) for m, n in re.findall(MONTH_DAY, text, re.I)]
+    named += [(int(m), int(n)) for m, n in re.findall(r'\b(\d{1,2})/(\d{1,2})\b', text)]
+    dates = [d for d in (nearest_date(m, n, day) for m, n in named if 1 <= m <= 12) if d]
+    if dates:
+        applies = day <= max(dates) if re.search(r'\bthrough\b', text, re.I) else day in dates
+        if not applies:
+            return []
+    return tags
+
+
+def add_events(record, notes):
+    """Merge tags from each note (judged separately) into record['event']."""
+    day = date.fromisoformat(record['start'][:10])
+    found = record['event'].split(', ') if record.get('event') else []
+    for note in notes:
+        found += [tag for tag in event_tags(note, day) if tag not in found]
+    if found:
+        record['event'] = ', '.join(dict.fromkeys(found))
+
+
 def showing(theater, raw_title, day, clock, url, **extra):
     """clock is '7:30pm', '7:30 PM' or 24h '19:30'."""
     clock = clock.replace(' ', '').upper()
     fmt = '%I:%M%p' if clock.endswith('M') else '%H:%M'
     start = datetime.combine(day, datetime.strptime(clock, fmt).time())
     title, suffix = split_title(raw_title)
+    events = extra.pop('events', [])
     notes = {}
     for note in f"{suffix}, {extra.pop('format', '')}".split(', '):
         if re.fullmatch(r'OC|Open Caption\w*', note, re.I):
             note = 'Open Captions'
         note = re.sub(r'(\d+)mm\b', r'\1mm', note, flags=re.I)
-        if note:
+        if event_tags(note, day):  # e.g. a "Q&A to follow" amenity
+            events = [*events, note]
+        elif note:
             notes.setdefault(note.lower(), note)
     notes = ', '.join(notes.values())
     if extra.get('director'):
         extra['director'] = ' '.join(extra['director'].split())
-    return {'theater': theater, 'title': title, 'start': start.isoformat(timespec='minutes'),
-            'url': url, 'format': notes, **{k: v for k, v in extra.items() if v}}
+    record = {'theater': theater, 'title': title, 'start': start.isoformat(timespec='minutes'),
+              'url': url, 'format': notes, **{k: v for k, v in extra.items() if v}}
+    add_events(record, events)
+    return record
 
 
 def soup(html):
@@ -81,6 +135,7 @@ def parse_film_forum(html, today):
             link = p.select_one('strong a')
             if not link:
                 continue
+            alert = p.select_one('.alert')
             for span in p.find_all('span'):
                 match = re.match(r'(\d{1,2}):(\d\d)\s*(?:\((.+?)\))?$', span.get_text(strip=True))
                 if not match:
@@ -89,7 +144,8 @@ def parse_film_forum(html, today):
                 # ponytail: the site omits am/pm; 10 and 11 are morning, everything else pm.
                 suffix = 'am' if hour in (10, 11) else 'pm'
                 out.append(showing('Film Forum', link.get_text(), day, f'{hour}:{minute}{suffix}',
-                                   link['href'], film_url=link['href'], format=note or ''))
+                                   link['href'], film_url=link['href'], format=note or '',
+                                   events=[alert.get_text()] if alert else []))
     return out
 
 
@@ -157,6 +213,7 @@ def parse_metrograph(html, today):
                 info['runtime'] = next((int(p[:-3]) for p in parts if re.fullmatch(r'\d+min', p)), None)
             image = item.find('img')
             info['poster'] = image and image.get('src')
+            info['events'] = [e.get_text(' ') for e in item.select('.film-description')]
             for button in item.select('.showtimes a'):
                 clock = button.get_text(strip=True)
                 if not re.fullmatch(r'\d{1,2}:\d\d[ap]m', clock):
@@ -214,15 +271,17 @@ def parse_angelika(payload, cinema_id):
             'film_url': f"{base}/movies/details/{movie['movieSlug']}",
             'rated': (movie.get('ratingDescription') or '').strip(),
         }
+        about = soup(f"{movie.get('extraInfo') or ''}\n{movie.get('extra_info') or ''}").get_text(' ')
         for showdate in movie.get('showdates', []):
             for showtype in showdate['showtypes']:
                 for s in showtype['showtimes']:
                     day, clock = s['date_time'][:10], s['date_time'][11:16]
-                    note = showtype.get('type', '')
+                    notes = [showtype.get('type', ''), *showtype.get('amenities', [])]
                     out.append(showing(
                         theater, movie['name'], date.fromisoformat(day), clock,
                         f"{base}/sessions/{s['id']}/{s['ScheduledFilmId']}",
-                        format='' if note.lower() in ('standard', '2d') else note,
+                        format=', '.join(n for n in notes if n.lower() not in ('', 'standard', '2d')),
+                        events=[about],
                         sold_out=s.get('soldout'), **info))
     return out
 
@@ -246,7 +305,9 @@ def parse_lincoln(payload):
                     theater, film['title'], date.fromisoformat(s['date']), s['time'], s['ticketsUrl'],
                     film_url=f"https://www.filmlinc.org/films/{film['slug']}/",
                     format='OC' if s.get('openCaptions') else '',
-                    sold_out=not s.get('available', True)))
+                    sold_out=not s.get('available', True) and s.get('status') != 'standby',
+                    standby=s.get('status') == 'standby',
+                    events=['special event'] if s.get('specialEvent') else []))
     return out
 
 

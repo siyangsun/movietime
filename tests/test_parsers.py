@@ -51,6 +51,19 @@ class ParserTests(unittest.TestCase):
         self.assertEqual((s['title'], s['format'], s['start']), ('Artificial', '35mm', '2026-12-30T18:45'))
         self.assertEqual(len(s['cast']), 3)
 
+    def test_event_notes_apply_only_on_their_dates(self):
+        note = 'Q&A with the director on Saturday, Januarty 2nd'
+        self.assertEqual(scrapers.event_tags(note, date(2027, 1, 2)), ['Q&A'])
+        self.assertEqual(scrapers.event_tags(note, date(2027, 1, 3)), [])
+        through = 'Pre-recorded Q&A follows all shows through Thursday, 12/31.'
+        self.assertEqual(scrapers.event_tags(through, TODAY), ['Q&A'])
+        self.assertEqual(scrapers.event_tags(through, date(2027, 1, 1)), [])
+        self.assertEqual(scrapers.event_tags('She is introduced to a stranger', TODAY), [])
+
+    def test_amenity_becomes_event_not_format(self):
+        s = scrapers.showing('X', 'Film', TODAY, '19:00', 'u', format='35mm, Q&A to follow the screening')
+        self.assertEqual((s['format'], s['event']), ('35mm', 'Q&A'))
+
     def test_lincoln(self):
         [s] = scrapers.parse_lincoln(json.loads(text('lincoln.json')))
         self.assertEqual((s['theater'], s['start'], s['format'], s['sold_out']),
