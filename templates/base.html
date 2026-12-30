@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %}</title>
+  {% set summary = 'Showtimes for NYC independent cinemas: ' ~ theaters|join(', ') ~ '.' %}
+  <meta name="description" content="{{ summary }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="it's movie time!">
+  <meta property="og:description" content="{{ summary }}">
+  <meta property="og:url" content="https://siyangsun.github.io/movietime/">
+  <meta property="og:image" content="https://siyangsun.github.io/movietime/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css?family=Maiden+Orange&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
@@ -22,6 +30,7 @@
     </header>
 
     <div class="controls" id="controls" hidden>
+      <input type="search" id="search" placeholder="search films" aria-label="Search films by title">
       <div class="chips" role="group" aria-label="Day">
         {% for day in days %}<button type="button" data-pick-day="{{ day }}">{{ day|day_label }}</button>{% endfor %}
       </div>
@@ -32,7 +41,7 @@
 
     <main>
       {% block content %}{% endblock %}
-      <p class="empty" id="empty" hidden>Nothing left to show for this day and these theaters.</p>
+      <p class="empty" id="empty" hidden>Nothing to show. Try another day, theater or title.</p>
     </main>
     <footer>showtimes updated daily ~ check theater sites for latest info</footer>
   </div>

@@ -4,7 +4,7 @@
 {% block content %}
 <div class="films">
   {% for film in films %}
-  <article class="film" data-group>
+  <article class="film" data-title="{{ film.title }}" data-group>
     {% if film.poster %}<img src="{{ film.poster }}" alt="" loading="lazy" decoding="async">{% endif %}
     <h2>{% if film.film_url %}<a href="{{ film.film_url }}" target="_blank" rel="noopener">{{ film.title }}</a>{% else %}{{ film.title }}{% endif %}</h2>
     <p class="meta">

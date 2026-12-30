@@ -7,7 +7,7 @@
   <h2>{{ day|day_label }}</h2>
   <ul class="timeline">
     {% for s, film in pairs %}
-    <li data-theater="{{ s.theater }}" data-group>
+    <li data-title="{{ film.title }}" data-theater="{{ s.theater }}" data-group>
       {{ time(s, s.start|clock) }}
       <span class="title">{{ film.title }}</span>
       <span class="where">{{ s.theater }}</span>

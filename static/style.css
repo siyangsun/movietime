@@ -19,6 +19,7 @@ nav a[aria-current], button[aria-pressed="true"] { background: var(--primary); b
 .updated { font-size: .875rem; color: var(--secondary); margin-top: .5rem; }
 .warning { color: var(--warning); border: 1px dashed var(--warning); border-radius: 12px; padding: .5rem 1rem; margin-top: .75rem; }
 .controls { position: sticky; top: 0; z-index: 1; background: var(--background); padding: .75rem 0; }
+#search { display: block; width: 100%; max-width: 22rem; margin: 0 auto .4rem; font: inherit; font-size: 1rem; padding: .35rem .75rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .chips { display: flex; gap: .4rem; overflow-x: auto; padding: .2rem; }
 .chips button { flex: none; }
 @media (min-width: 601px) { .chips { flex-wrap: wrap; justify-content: center; } }
@@ -51,6 +52,12 @@ nav a[aria-current], button[aria-pressed="true"] { background: var(--primary); b
 footer { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 2px dotted var(--border); font-size: .875rem; color: var(--secondary); }
 
 @media (max-width: 600px) {
+  /* Poster beside the details, showtimes underneath. */
+  .film { display: flow-root; text-align: left; padding: .75rem; }
+  .film img { float: left; width: 96px; margin: 0 .75rem .25rem 0; border-width: 2px; }
+  .film h2 { font-size: 1.3rem; margin-top: 0; }
+  .meta span { margin: 0 .25rem 0 0; }
+  .film section { clear: left; }
   .container { margin: 0; border: 0; padding: .75rem; }
   .timeline li { grid-template-columns: 6.5rem 1fr; }
   .timeline .time { grid-row: span 2; align-self: start; }
