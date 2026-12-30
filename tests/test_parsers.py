@@ -23,10 +23,14 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(out[1]['format'], 'DCP')
         self.assertEqual(out[2]['title'], "The Friend's House Is Here")
 
+    def test_film_forum_director_is_decoded(self):
+        film = scrapers.parse_film_forum_film('<p>Directed by RY&Ucirc;SUKE HAMAGUCHI&#8239;</p>')
+        self.assertEqual(film['director'], 'Ry\u00fbsuke Hamaguchi')
+
     def test_ifc(self):
         [s] = scrapers.parse_ifc(text('ifc.html'), TODAY)
         self.assertEqual((s['title'], s['format'], s['start'], s['url']),
-                         ('Coward', 'Open Captioning', '2027-01-01T10:35', 'https://tickets.ifccenter.com/1'))
+                         ('Coward', 'Open Captions', '2027-01-01T10:35', 'https://tickets.ifccenter.com/1'))
 
     def test_metrograph(self):
         first, second = scrapers.parse_metrograph(text('metrograph.html'), TODAY)
@@ -44,13 +48,13 @@ class ParserTests(unittest.TestCase):
 
     def test_angelika(self):
         [s] = scrapers.parse_angelika(json.loads(text('angelika.json')), '0000000005')
-        self.assertEqual((s['title'], s['format'], s['start']), ('Artificial', '35MM', '2026-12-30T18:45'))
+        self.assertEqual((s['title'], s['format'], s['start']), ('Artificial', '35mm', '2026-12-30T18:45'))
         self.assertEqual(len(s['cast']), 3)
 
     def test_lincoln(self):
         [s] = scrapers.parse_lincoln(json.loads(text('lincoln.json')))
         self.assertEqual((s['theater'], s['start'], s['format'], s['sold_out']),
-                         ('Film at Lincoln Center - EBM', '2026-12-30T19:45', 'OC', True))
+                         ('Film at Lincoln Center - EBM', '2026-12-30T19:45', 'Open Captions', True))
 
 
 if __name__ == '__main__':

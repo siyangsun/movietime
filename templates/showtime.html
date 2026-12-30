@@ -1,0 +1,3 @@
+{% macro time(s, label) -%}
+<a class="time{% if s.sold_out %} sold-out{% endif %}" data-start="{{ s.start }}" {% if s.url %}href="{{ s.url }}" target="_blank" rel="noopener"{% endif %}>{{ label }}{% if s.format %} <small>{{ s.format }}</small>{% endif %}{% if s.sold_out %} <small>sold out</small>{% endif %}</a>
+{%- endmacro %}

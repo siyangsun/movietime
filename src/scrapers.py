@@ -5,6 +5,7 @@ offline) and returns "showings": one dict per screening.
 """
 import re
 from datetime import date, datetime, timedelta
+from html import unescape
 from string import capwords
 from zoneinfo import ZoneInfo
 
@@ -46,9 +47,14 @@ def showing(theater, raw_title, day, clock, url, **extra):
     title, suffix = split_title(raw_title)
     notes = {}
     for note in f"{suffix}, {extra.pop('format', '')}".split(', '):
+        if re.fullmatch(r'OC|Open Caption\w*', note, re.I):
+            note = 'Open Captions'
+        note = re.sub(r'(\d+)mm\b', r'\1mm', note, flags=re.I)
         if note:
             notes.setdefault(note.lower(), note)
     notes = ', '.join(notes.values())
+    if extra.get('director'):
+        extra['director'] = ' '.join(extra['director'].split())
     return {'theater': theater, 'title': title, 'start': start.isoformat(timespec='minutes'),
             'url': url, 'format': notes, **{k: v for k, v in extra.items() if v}}
 
@@ -88,9 +94,12 @@ def parse_film_forum(html, today):
 def parse_film_forum_film(html):
     page = soup(html)
     image = page.find('meta', property='og:image')
-    director = re.search(r'Directed by\s+([^<\n]{3,60})', html, re.I)
-    return {'poster': image['content'] if image else '',
-            'director': director.group(1).strip(' .,') if director else ''}
+    # Search the raw markup (the name ends at the next tag), then decode entities.
+    found = re.search(r'Directed by\s+([^<\n]{3,80})', html, re.I)
+    director = ' '.join(unescape(found.group(1)).split()).strip(' .,') if found else ''
+    if director.isupper():
+        director = capwords(director)
+    return {'poster': image['content'] if image else '', 'director': ' '.join(director.split())}
 
 
 # --- IFC Center -------------------------------------------------------------
@@ -201,6 +210,7 @@ def parse_angelika(payload, cinema_id):
             'runtime': int(movie['length']) if str(movie.get('length', '')).isdigit() else None,
             'poster': movie.get('poster_image'),
             'film_url': f"{base}/movies/details/{movie['movieSlug']}",
+            'rated': (movie.get('ratingDescription') or '').strip(),
         }
         for showdate in movie.get('showdates', []):
             for showtype in showdate['showtypes']:
@@ -262,7 +272,8 @@ def fetch_film_forum(today):
             except requests.RequestException as error:
                 print(f'  no film page {url}: {error}')
                 films[url] = {}
-        s.update({k: v for k, v in films[url].items() if v})
+        film = {k: v for k, v in films[url].items() if v}
+        s.update(film)
     return showings
 
 

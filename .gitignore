@@ -1,6 +1,7 @@
 .claude
 .env
 *.ipynb
-*.__pycache__
-*.pyc.DS_Store
 __pycache__/
+*.pyc
+.DS_Store
+docs/
