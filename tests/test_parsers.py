@@ -23,9 +23,20 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(out[1]['format'], 'DCP')
         self.assertEqual(out[2]['title'], "The Friend's House Is Here")
 
-    def test_film_forum_director_is_decoded(self):
-        film = scrapers.parse_film_forum_film('<p>Directed by RY&Ucirc;SUKE HAMAGUCHI&#8239;</p>')
-        self.assertEqual(film['director'], 'Ry\u00fbsuke Hamaguchi')
+    def test_film_page_labels_from_three_sites(self):
+        forum = scrapers.parse_film_page(
+            '<p>U.S., 1932<br>Directed by RY&Ucirc;SUKE HAMAGUCHI&#8239;<br>Starring A, B, C, D<br>Approx. 83 min.</p>')
+        self.assertEqual((forum['director'], forum['year'], forum['cast'], forum['runtime']),
+                         ('Ry\u00fbsuke Hamaguchi', '1932', ['A', 'B', 'C'], 83))
+        ifc = scrapers.parse_film_page(
+            '<meta name="description" content="Thu Dec 17: Q&amp;A after the show!  A story.">'
+            '<b>Year</b><p>2026</p><b>Running Time</b><p>120 minutes</p><b>Director</b><p>Lukas Dhont</p>')
+        self.assertEqual((ifc['director'], ifc['year'], ifc['runtime']), ('Lukas Dhont', '2026', 120))
+        self.assertEqual(len(ifc['events']), 1)
+        self.assertNotIn('director', scrapers.parse_film_page('<a>Director Shirts</a>'))
+        self.assertEqual(scrapers.names('HANNS ZISCHLER AND Kate O&#39;Flynn'), ['Hanns Zischler', "Kate O'Flynn"])
+        nitehawk = scrapers.parse_film_page('<b>Director:</b><p>Robert Eggers</p><b>Starring:</b><p>A, B</p>')
+        self.assertEqual((nitehawk['director'], nitehawk['cast']), ('Robert Eggers', ['A', 'B']))
 
     def test_ifc(self):
         [s] = scrapers.parse_ifc(text('ifc.html'), TODAY)

@@ -4,6 +4,7 @@ Every parser is a pure function of the downloaded page (so it can be tested
 offline) and returns "showings": one dict per screening.
 """
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from html import unescape
 from string import capwords
@@ -119,6 +120,65 @@ def soup(html):
     return BeautifulSoup(html, 'html.parser')
 
 
+# --- Film pages, shared by Film Forum, IFC and Nitehawk ------------------------
+
+# All three label their credits, e.g. "Director\nName", "Starring: A, B", "Run Time: 120 min".
+LABELS = {
+    'director': r'^(?:Directed by\s|Directors?(?::\s|:?\n))\s*(.{3,80})$',
+    'cast': r'^(?:Starring:?\s|Cast(?::\s|:?\n))\s*(.{3,300})$',
+    'year': r'(?:^(?:Release )?Year:?\s+|^.*,\s*(?=(?:19|20)\d\d\nDirected by))((?:19|20)\d\d)$',
+    'runtime': r'(?:Run(?:ning)? Time:?|Approx\.)\s*(\d{2,3})\s*min',
+}
+IFC_NOTE = r'(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \w{3} \d{1,2}:'
+
+
+def names(text):
+    """'A, B AND C' -> up to three tidy names."""
+    parts = (' '.join(n.split()) for n in re.split(r',| and | AND ', unescape(text)))
+    return [capwords(n) if n.isupper() else n for n in parts if n][:3]
+
+
+def parse_film_page(html):
+    page = soup(html)
+    image = page.find('meta', property='og:image')
+    description = page.find('meta', attrs={'name': 'description'})
+    for tag in page(['script', 'style']):
+        tag.decompose()
+    lines = (' '.join(line.split()) for line in page.get_text('\n').split('\n'))
+    text = '\n'.join(line for line in lines if line)
+    found = {'poster': image['content'] if image else ''}
+    for field, pattern in LABELS.items():
+        match = re.search(pattern, text, re.M | re.I)
+        found[field] = match.group(1).strip(' .,') if match else ''
+    if found['director'].isupper():
+        found['director'] = capwords(found['director'])
+    found['cast'] = names(found['cast'])
+    found['runtime'] = int(found['runtime']) if found['runtime'] else None
+    # IFC puts dated event notes ("Thu Dec 17: Q&A ...") in the page description.
+    about = description.get('content', '') if description else ''
+    found['events'] = [n for n in re.split(rf'(?={IFC_NOTE})', about) if re.match(IFC_NOTE, n)]
+    return {k: v for k, v in found.items() if v}
+
+
+def add_film_details(showings):
+    """Fill what the listing lacked from each film's own page (fetched once per film)."""
+    def fetch(url):
+        try:
+            return url, parse_film_page(get(url).text)
+        except requests.RequestException as error:
+            print(f'  no film page {url}: {error}')
+            return url, {}
+
+    with ThreadPoolExecutor(4) as pool:
+        pages = dict(pool.map(fetch, {s['film_url'] for s in showings}))
+    for s in showings:
+        details = dict(pages[s['film_url']])
+        add_events(s, details.pop('events', []))
+        for field, value in details.items():
+            s.setdefault(field, value)
+    return showings
+
+
 # --- Film Forum -------------------------------------------------------------
 
 def parse_film_forum(html, today):
@@ -147,17 +207,6 @@ def parse_film_forum(html, today):
                                    link['href'], film_url=link['href'], format=note or '',
                                    events=[alert.get_text()] if alert else []))
     return out
-
-
-def parse_film_forum_film(html):
-    page = soup(html)
-    image = page.find('meta', property='og:image')
-    # Search the raw markup (the name ends at the next tag), then decode entities.
-    found = re.search(r'Directed by\s+([^<\n]{3,80})', html, re.I)
-    director = ' '.join(unescape(found.group(1)).split()).strip(' .,') if found else ''
-    if director.isupper():
-        director = capwords(director)
-    return {'poster': image['content'] if image else '', 'director': ' '.join(director.split())}
 
 
 # --- IFC Center -------------------------------------------------------------
@@ -264,8 +313,8 @@ def parse_angelika(payload, cinema_id):
     out = []
     for movie in payload['data']:
         info = {
-            'director': (movie.get('director') or '').strip(),
-            'cast': [n.strip() for n in (movie.get('cast') or '').split(',') if n.strip()][:3],
+            'director': unescape(movie.get('director') or '').strip(),
+            'cast': names(movie.get('cast') or ''),
             'runtime': int(movie['length']) if str(movie.get('length', '')).isdigit() else None,
             'poster': movie.get('poster_image'),
             'film_url': f"{base}/movies/details/{movie['movieSlug']}",
@@ -328,19 +377,7 @@ def get(url, **kwargs):
 
 
 def fetch_film_forum(today):
-    showings = parse_film_forum(get('https://filmforum.org/now_playing').text, today)
-    films = {}
-    for s in showings:
-        url = s['film_url']
-        if url not in films:
-            try:
-                films[url] = parse_film_forum_film(get(url).text)
-            except requests.RequestException as error:
-                print(f'  no film page {url}: {error}')
-                films[url] = {}
-        film = {k: v for k, v in films[url].items() if v}
-        s.update(film)
-    return showings
+    return add_film_details(parse_film_forum(get('https://filmforum.org/now_playing').text, today))
 
 
 def fetch_metrograph(today):
@@ -348,7 +385,7 @@ def fetch_metrograph(today):
 
 
 def fetch_ifc(today):
-    return parse_ifc(get('https://www.ifccenter.com/').text, today)
+    return add_film_details(parse_ifc(get('https://www.ifccenter.com/').text, today))
 
 
 def fetch_nitehawk(today):
@@ -359,7 +396,7 @@ def fetch_nitehawk(today):
             out += parse_nitehawk(get(url).text, date.fromisoformat(day))
         except requests.RequestException as error:  # keep the days that did load
             print(f'  no Nitehawk page for {day}: {error}')
-    return out
+    return add_film_details(out)
 
 
 def fetch_angelika(cinema_id):
