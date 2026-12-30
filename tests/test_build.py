@@ -1,10 +1,14 @@
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'src'))
 import build  # noqa: E402
+import posters  # noqa: E402
 import scrapers  # noqa: E402
 import tmdb  # noqa: E402
 
@@ -41,6 +45,20 @@ class BuildTests(unittest.TestCase):
         broken = [s for s in week if s['theater'] != ebm
                   and not (s['theater'] == forum and s['start'] > '2026-12-30')]
         self.assertEqual(scrapers.check(broken), ([ebm], [forum]))
+
+    def test_posters_are_shrunk_and_failures_keep_the_link(self):
+        original = io.BytesIO()
+        Image.new('RGB', (2000, 3000)).save(original, 'PNG')
+
+        def fake_get(url):
+            if 'bad' in url:
+                raise OSError
+            return type('R', (), {'content': original.getvalue()})
+        films = [{'poster': 'https://x/good'}, {'poster': 'https://x/bad'}]
+        with tempfile.TemporaryDirectory() as tmp:
+            posters.localize(films, Path(tmp), get=fake_get)
+            self.assertEqual(Image.open(Path(tmp) / films[0]['poster']).size, (440, 660))
+        self.assertEqual(films[1]['poster'], 'https://x/bad')
 
     def test_tmdb_fills_only_missing_fields(self):
         def fake_get(url, params):

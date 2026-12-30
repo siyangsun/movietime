@@ -13,6 +13,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
+import posters
 import scrapers
 import tmdb
 
@@ -66,7 +67,7 @@ def nest(items, key):
     return out
 
 
-def render(showings, failed, out_dir, now=None):
+def render(showings, failed, out_dir, now=None, local_posters=False):
     now = now or datetime.now(scrapers.NYC)
     for s in showings:
         for field in ('url', 'film_url', 'poster'):
@@ -74,6 +75,9 @@ def render(showings, failed, out_dir, now=None):
                 s[field] = safe_url(s[field])
     films = group_films(showings)
     tmdb.enrich(films)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if local_posters:
+        posters.localize(films, out_dir)
     by_film = [(s, f) for f in films for s in f['showings']]
     by_film.sort(key=lambda pair: (pair[0]['start'], pair[1]['title']))
     for film in films:
@@ -91,7 +95,6 @@ def render(showings, failed, out_dir, now=None):
         'built': now.isoformat(timespec='seconds'),
         'built_label': f'{now:%b} {now.day}, {clock(now.replace(tzinfo=None).isoformat())}',
     }
-    out_dir.mkdir(parents=True, exist_ok=True)
     for page in ('index.html', 'by-time.html'):
         (out_dir / page).write_text(env.get_template(page).render(page=page, **context), encoding='utf-8')
     for asset in (ROOT / 'static').iterdir():
@@ -104,7 +107,7 @@ def main():
     if not showings:
         sys.exit('No showtimes from any theater: not building, the deployed site is left as it is.')
     missing, thin = scrapers.check(showings)
-    films = render(showings, missing, ROOT / 'docs')
+    films = render(showings, missing, ROOT / 'docs', local_posters=True)
     problems = [f'no showtimes from {t}' for t in missing] + [f'only a few days from {t}' for t in thin]
     print(f'Built {len(films)} films, {len(showings)} showings. Problems: {problems or "none"}')
     # Lets the workflow deploy what we have and still go red.
