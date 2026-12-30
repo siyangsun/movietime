@@ -1,34 +1,41 @@
-## basic flow of nightly job
-- scrape showtimes from each theater from imdb
-- manually input theater metadata from consts
-- get movie metadata from imdb API
-- format and merge into one json
-- generate html document with jinja
+# movietime
 
-## data format
+Showtimes for NYC independent cinemas: https://siyangsun.github.io/movietime/
 
-scrapers should return:
-```python
-{
-    'title': str,
-    'description': str,  
-    'showtimes': List[str],
-    'theater': str,
-    'source_url': str,
-    'scraped_at': str
-}
-```
+## How it works
 
-## testing
+A daily GitHub Action runs `src/build.py`, which:
+
+1. scrapes each theater's own site (`src/scrapers.py`), 7 days ahead
+2. optionally fills missing posters and credits from TMDB (`src/tmdb.py`)
+3. renders `templates/` + `static/` into `docs/`, which is deployed to the `gh-pages` branch
+
+If a theater returns nothing, the rest of the site still deploys and the run fails so you hear about it.
+If all of them return nothing, nothing is deployed.
+
+| Theater | Source |
+|---|---|
+| Angelika, Village East | Reading Cinemas JSON API |
+| Film at Lincoln Center | `api.filmlinc.org/showtimes` |
+| Film Forum, IFC Center, Metrograph, Nitehawk | page HTML |
+
+Set the `TMDB_API_KEY` repository secret (a free v3 key from themoviedb.org) to enable TMDB.
+
+## Develop
 
 ```sh
-python build_site.py --complete
-python build_site.py
-python -m http.server 8000
+pip install -r requirements.txt
+python -m unittest discover -s tests
+python src/build.py
+python -m http.server 8000 -d docs
 ```
 
-## todo:
-- use more fields from imdb API
-- ability to look ahead to other days
-- improve summarize function to give spoiler-free descriptions
+Adding a theater: write a parser that returns `showing(...)` records, add it to `SOURCES`,
+and add a small saved page under `tests/fixtures/`.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## todo
+
+- spoiler-free descriptions
 - theater locations/maps
