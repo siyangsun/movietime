@@ -11,6 +11,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 NYC = ZoneInfo('America/New_York')
 DAYS_AHEAD = 7
@@ -253,6 +255,9 @@ def parse_lincoln(payload):
 session = requests.Session()
 session.headers['User-Agent'] = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
                                  '(KHTML, like Gecko) Chrome/120.0 Safari/537.36')
+# Timeouts, dropped connections and temporary server errors get three more tries.
+session.mount('https://', HTTPAdapter(max_retries=Retry(
+    total=3, backoff_factor=2, status_forcelist=(429, 500, 502, 503, 504))))
 
 
 def get(url, **kwargs):
@@ -289,7 +294,10 @@ def fetch_nitehawk(today):
     first = get('https://nitehawkcinema.com/prospectpark/').text
     out = []
     for day, url in nitehawk_day_urls(first).items():
-        out += parse_nitehawk(get(url).text, date.fromisoformat(day))
+        try:
+            out += parse_nitehawk(get(url).text, date.fromisoformat(day))
+        except requests.RequestException as error:  # keep the days that did load
+            print(f'  no Nitehawk page for {day}: {error}')
     return out
 
 
@@ -321,11 +329,29 @@ SOURCES = {
 THEATERS = [n for n in SOURCES if n != 'Film at Lincoln Center'] + sorted(set(LINCOLN_VENUES.values()), reverse=True)
 
 
+# Fewer days than this suggests a site only partly parsed. Nitehawk only publishes about 3.
+MIN_DAYS = {'Nitehawk Cinema Prospect Park': 2}
+DEFAULT_MIN_DAYS = 3
+
+
+def check(showings):
+    """Returns (theaters with nothing, theaters with suspiciously few days).
+
+    Checked per theater, not per source: one Lincoln Center feed covers two.
+    """
+    days = {theater: set() for theater in THEATERS}
+    for s in showings:
+        days[s['theater']].add(s['start'][:10])
+    missing = [t for t, found in days.items() if not found]
+    thin = [t for t, found in days.items() if 0 < len(found) < MIN_DAYS.get(t, DEFAULT_MIN_DAYS)]
+    return missing, thin
+
+
 def scrape_all(today=None):
-    """Returns (showings within DAYS_AHEAD, names of sources that gave nothing)."""
+    """Returns the showings within DAYS_AHEAD from every source that works."""
     today = today or today_nyc()
     last = (today + timedelta(days=DAYS_AHEAD)).isoformat()
-    showings, failed = [], []
+    showings = []
     for name, fetch in SOURCES.items():
         try:
             found = [s for s in fetch(today) if today.isoformat() <= s['start'][:10] < last]
@@ -333,7 +359,5 @@ def scrape_all(today=None):
             print(f'ERROR {name}: {error!r}')
             found = []
         print(f'{name}: {len(found)} showings')
-        if not found:
-            failed.append(name)
         showings += found
-    return showings, failed
+    return showings

@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'src'))
 import build  # noqa: E402
+import scrapers  # noqa: E402
 import tmdb  # noqa: E402
 
 
@@ -32,6 +33,14 @@ class BuildTests(unittest.TestCase):
                 self.assertNotIn('javascript:', html)
                 self.assertNotIn('<b>X</b>', html)
                 self.assertIn('Metrograph', html)
+
+    def test_check_flags_missing_and_thin_theaters(self):
+        week = [show('A', t, f'2026-12-{d}T20:00') for t in scrapers.THEATERS for d in (29, 30, 31)]
+        self.assertEqual(scrapers.check(week), ([], []))
+        ebm, forum = 'Film at Lincoln Center - EBM', 'Film Forum'
+        broken = [s for s in week if s['theater'] != ebm
+                  and not (s['theater'] == forum and s['start'] > '2026-12-30')]
+        self.assertEqual(scrapers.check(broken), ([ebm], [forum]))
 
     def test_tmdb_fills_only_missing_fields(self):
         def fake_get(url, params):

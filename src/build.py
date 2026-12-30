@@ -100,15 +100,17 @@ def render(showings, failed, out_dir, now=None):
 
 
 def main():
-    showings, failed = scrapers.scrape_all()
+    showings = scrapers.scrape_all()
     if not showings:
         sys.exit('No showtimes from any theater: not building, the deployed site is left as it is.')
-    films = render(showings, failed, ROOT / 'docs')
-    print(f'Built {len(films)} films, {len(showings)} showings. Failed: {failed or "none"}')
+    missing, thin = scrapers.check(showings)
+    films = render(showings, missing, ROOT / 'docs')
+    problems = [f'no showtimes from {t}' for t in missing] + [f'only a few days from {t}' for t in thin]
+    print(f'Built {len(films)} films, {len(showings)} showings. Problems: {problems or "none"}')
     # Lets the workflow deploy what we have and still go red.
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
-            out.write(f"failed={', '.join(failed)}\n")
+            out.write(f"problems={'; '.join(problems)}\n")
 
 
 if __name__ == '__main__':

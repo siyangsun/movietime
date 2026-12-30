@@ -53,8 +53,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Deploy what we have first, then go red so GitHub sends an email.
-      - name: Report theaters that returned nothing
-        if: steps.build.outputs.failed != ''
+      - name: Report theaters with missing showtimes
+        if: steps.build.outputs.problems != ''
         run: |
-          echo "::error::No showtimes from: ${{ steps.build.outputs.failed }}"
+          echo "::error::${{ steps.build.outputs.problems }}"
           exit 1

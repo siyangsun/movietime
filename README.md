@@ -10,7 +10,8 @@ A daily GitHub Action runs `src/build.py`, which:
 2. optionally fills missing posters and credits from TMDB (`src/tmdb.py`)
 3. renders `templates/` + `static/` into `docs/`, which is deployed to the `gh-pages` branch
 
-If a theater returns nothing, the rest of the site still deploys and the run fails so you hear about it.
+Failed requests are retried. If a theater returns nothing, or only a day or two, what was found
+still deploys and the run fails so you hear about it.
 If all of them return nothing, nothing is deployed.
 
 | Theater | Source |
