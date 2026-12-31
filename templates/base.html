@@ -39,6 +39,13 @@
         <button type="button" class="bulk" data-pick-all="on">select all</button>
         <button type="button" class="bulk" data-pick-all="off">deselect all</button>
       </div>
+      {% if page == 'by-time.html' %}
+      <div class="chips" role="group" aria-label="Skip to time of day">
+        <button type="button" data-jump="00:00" data-until="12:00">🌅 morning</button>
+        <button type="button" data-jump="12:00" data-until="16:30">☀️ afternoon</button>
+        <button type="button" data-jump="16:30" data-until="24:00">🌙 evening</button>
+      </div>
+      {% endif %}
     </div>
 
     <main>

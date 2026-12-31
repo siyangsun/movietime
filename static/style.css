@@ -22,6 +22,7 @@ nav a[aria-current], button[aria-pressed="true"] { background: var(--primary); b
 #search { display: block; width: 100%; max-width: 22rem; margin: 0 auto .4rem; font: inherit; font-size: 1rem; padding: .35rem .75rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .chips { display: flex; gap: .4rem; overflow-x: auto; padding: .2rem; }
 .chips button { flex: none; }
+button:disabled { opacity: .4; cursor: default; }
 .chips.theaters { flex-wrap: wrap; justify-content: center; gap: .25rem; }
 .theaters button { font-size: .75rem; padding: .1rem .55rem; border-radius: 10px; }
 .theaters .bulk { border-style: dashed; background: none; }

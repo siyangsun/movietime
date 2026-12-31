@@ -22,6 +22,13 @@
   let picked = params.get('day');
   search.value = params.get('q') || '';
 
+  const jumpButtons = [...document.querySelectorAll('[data-jump]')];
+  // First showtime on screen that starts within a button's part of the day.
+  const firstIn = button => times.find(t => {
+    const clock = t.dataset.start.slice(11);
+    return clock >= button.dataset.jump && clock < button.dataset.until && !t.closest('[hidden], [data-off="true"]');
+  });
+
   function share() {
     const query = new URLSearchParams();
     if (picked) query.set('day', picked);
@@ -63,6 +70,7 @@
         ![...group.querySelectorAll('[data-start]')].some(t => !t.closest('[hidden], [data-off="true"]'));
     });
     document.getElementById('empty').hidden = !!document.querySelector('main [data-group]:not([hidden])');
+    jumpButtons.forEach(b => { b.disabled = !firstIn(b); });
     dayButtons.forEach(b => b.setAttribute('aria-pressed', !query && b.dataset.pickDay === day));
     theaterButtons.forEach(b => b.setAttribute('aria-pressed', !off.has(b.dataset.pickTheater)));
   }
@@ -85,6 +93,13 @@
     try { localStorage.setItem('theatersOff', JSON.stringify([...off])); } catch (e) {}
     share();
     apply();
+  }));
+  jumpButtons.forEach(b => b.addEventListener('click', () => {
+    const row = firstIn(b).closest('li');
+    // Stop just below the sticky filter bar.
+    row.style.scrollMarginTop = `${document.getElementById('controls').offsetHeight}px`;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   }));
   search.addEventListener('input', () => { share(); apply(); });
 
