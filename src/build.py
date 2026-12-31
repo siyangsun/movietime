@@ -21,6 +21,14 @@ ROOT = Path(__file__).resolve().parent.parent
 FILM_FIELDS = ('poster', 'director', 'cast', 'year', 'runtime', 'rated', 'film_url')
 
 
+# Filter button labels; anything not listed shows its full name.
+SHORT_NAMES = {
+    'Angelika Film Center': 'Angelika', 'Village East by Angelika': 'Village East',
+    'Nitehawk Cinema Prospect Park': 'Nitehawk', 'IFC Center': 'IFC',
+    'Film at Lincoln Center - Walter Reade': 'Walter Reade', 'Film at Lincoln Center - EBM': 'EBM',
+}
+
+
 def safe_url(url):
     """Scraped links end up in href/src, so only let web URLs through."""
     return url if url and url.startswith(('https://', 'http://')) else ''
@@ -92,6 +100,7 @@ def render(showings, failed, out_dir, now=None, local_posters=False):
         'days': sorted({s['start'][:10] for s in showings}),
         'theaters': [t for t in scrapers.THEATERS if any(s['theater'] == t for s in showings)],
         'failed': failed,
+        'short_names': SHORT_NAMES,
         'built': now.isoformat(timespec='seconds'),
         'built_label': f'{now:%b} {now.day}, {clock(now.replace(tzinfo=None).isoformat())}',
     }

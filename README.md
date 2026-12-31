@@ -6,7 +6,7 @@ Showtimes for NYC independent cinemas: https://siyangsun.github.io/movietime/
 
 A daily GitHub Action runs `src/build.py`, which:
 
-1. scrapes each theater's own site (`src/scrapers.py`), 14 days ahead
+1. scrapes each theater's own site (`src/scrapers.py`), 7 days ahead
 2. optionally fills missing posters and credits from TMDB (`src/tmdb.py`)
 3. shrinks posters (`src/posters.py`), then renders `templates/` + `static/` into `docs/`, which is deployed to the `gh-pages` branch
 

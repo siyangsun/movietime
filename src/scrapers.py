@@ -16,7 +16,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 NYC = ZoneInfo('America/New_York')
-DAYS_AHEAD = 14
+DAYS_AHEAD = 7
 
 FORMAT = r'(?:DCP|35mm|70mm|16mm|4K[\w ]*|Open Caption(?:s|ed|ing)?|OC)'
 SUFFIXES = [rf'\s*[\[\(]\s*({FORMAT})\s*[\]\)]$', rf'\s+(?:in|on|-|–)\s+({FORMAT})$']

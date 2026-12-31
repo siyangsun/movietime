@@ -80,6 +80,12 @@
     share();
     apply();
   }));
+  document.querySelectorAll('[data-pick-all]').forEach(b => b.addEventListener('click', () => {
+    off = new Set(b.dataset.pickAll === 'on' ? [] : theaterButtons.map(t => t.dataset.pickTheater));
+    try { localStorage.setItem('theatersOff', JSON.stringify([...off])); } catch (e) {}
+    share();
+    apply();
+  }));
   search.addEventListener('input', () => { share(); apply(); });
 
   document.getElementById('controls').hidden = false;

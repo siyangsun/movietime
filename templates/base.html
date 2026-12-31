@@ -34,8 +34,10 @@
       <div class="chips" role="group" aria-label="Day">
         {% for day in days %}<button type="button" data-pick-day="{{ day }}">{{ day|day_label }}</button>{% endfor %}
       </div>
-      <div class="chips" role="group" aria-label="Theaters">
-        {% for theater in theaters %}<button type="button" data-pick-theater="{{ theater }}">{{ theater }}</button>{% endfor %}
+      <div class="chips theaters" role="group" aria-label="Theaters">
+        {% for theater in theaters %}<button type="button" data-pick-theater="{{ theater }}" title="{{ theater }}">{{ short_names.get(theater, theater) }}</button>{% endfor %}
+        <button type="button" class="bulk" data-pick-all="on">select all</button>
+        <button type="button" class="bulk" data-pick-all="off">deselect all</button>
       </div>
     </div>
 
