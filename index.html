@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css?family=Maiden+Orange&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 </head>
-<body data-built="2026-12-31T12:45:13-05:00">
+<body data-built="2026-12-31T13:21:23-05:00">
   <div class="container">
     <header>
       <h1>it's movie time!</h1>
@@ -24,7 +24,7 @@
         <a href="index.html" aria-current="page">by film</a>
         <a href="by-time.html" >by time</a>
       </nav>
-      <p class="updated">updated Dec 31, 12:45 pm</p>
+      <p class="updated">updated Dec 31, 1:21 pm</p>
       <p class="warning" id="stale" hidden></p>
       
     </header>
@@ -32,18 +32,26 @@
     <div class="controls" id="controls" hidden>
       <input type="search" id="search" placeholder="search films" aria-label="Search films by title">
       <div class="chips" role="group" aria-label="Day">
-        <button type="button" data-pick-day="2026-12-31">Thu Dec 31</button><button type="button" data-pick-day="2027-01-01">Fri Jan 1</button><button type="button" data-pick-day="2027-01-02">Sat Jan 2</button><button type="button" data-pick-day="2027-01-03">Sun Jan 3</button><button type="button" data-pick-day="2027-01-04">Mon Jan 4</button><button type="button" data-pick-day="2027-01-05">Tue Jan 5</button><button type="button" data-pick-day="2027-01-06">Wed Jan 6</button><button type="button" data-pick-day="2027-01-07">Thu Jan 7</button><button type="button" data-pick-day="2027-01-08">Fri Jan 8</button><button type="button" data-pick-day="2027-01-09">Sat Jan 9</button><button type="button" data-pick-day="2027-01-10">Sun Jan 10</button><button type="button" data-pick-day="2027-01-11">Mon Jan 11</button><button type="button" data-pick-day="2027-01-12">Tue Jan 12</button><button type="button" data-pick-day="2027-01-13">Wed Jan 13</button>
+        <button type="button" data-pick-day="2026-12-31">Thu Dec 31</button><button type="button" data-pick-day="2027-01-01">Fri Jan 1</button><button type="button" data-pick-day="2027-01-02">Sat Jan 2</button><button type="button" data-pick-day="2027-01-03">Sun Jan 3</button><button type="button" data-pick-day="2027-01-04">Mon Jan 4</button><button type="button" data-pick-day="2027-01-05">Tue Jan 5</button><button type="button" data-pick-day="2027-01-06">Wed Jan 6</button>
       </div>
-      <div class="chips" role="group" aria-label="Theaters">
-        <button type="button" data-pick-theater="Angelika Film Center">Angelika Film Center</button><button type="button" data-pick-theater="Village East by Angelika">Village East by Angelika</button><button type="button" data-pick-theater="Film Forum">Film Forum</button><button type="button" data-pick-theater="Nitehawk Cinema Prospect Park">Nitehawk Cinema Prospect Park</button><button type="button" data-pick-theater="Metrograph">Metrograph</button><button type="button" data-pick-theater="IFC Center">IFC Center</button><button type="button" data-pick-theater="Film at Lincoln Center - Walter Reade">Film at Lincoln Center - Walter Reade</button><button type="button" data-pick-theater="Film at Lincoln Center - EBM">Film at Lincoln Center - EBM</button>
+      <div class="chips theaters" role="group" aria-label="Film length">
+        <button type="button" data-pick-length="0-89">under 90 min</button>
+        <button type="button" data-pick-length="90-120">90–120 min</button>
+        <button type="button" data-pick-length="121-999">over 2 hours</button>
       </div>
+      <div class="chips theaters" role="group" aria-label="Theaters">
+        <button type="button" data-pick-theater="Angelika Film Center" title="Angelika Film Center">Angelika</button><button type="button" data-pick-theater="Village East by Angelika" title="Village East by Angelika">Village East</button><button type="button" data-pick-theater="Film Forum" title="Film Forum">Film Forum</button><button type="button" data-pick-theater="Nitehawk Cinema Prospect Park" title="Nitehawk Cinema Prospect Park">Nitehawk</button><button type="button" data-pick-theater="Metrograph" title="Metrograph">Metrograph</button><button type="button" data-pick-theater="IFC Center" title="IFC Center">IFC</button><button type="button" data-pick-theater="Film at Lincoln Center - Walter Reade" title="Film at Lincoln Center - Walter Reade">Walter Reade</button><button type="button" data-pick-theater="Film at Lincoln Center - EBM" title="Film at Lincoln Center - EBM">EBM</button>
+        <button type="button" class="bulk" data-pick-all="on">select all</button>
+        <button type="button" class="bulk" data-pick-all="off">deselect all</button>
+      </div>
+      
     </div>
 
     <main>
       
 <div class="films">
   
-  <article class="film" data-title="2001: A Space Odyssey" data-group>
+  <article class="film" data-title="2001: A Space Odyssey" data-runtime="143" data-group>
     <img src="posters/5ea4829f46f4c8e1.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://nitehawkcinema.com/prospectpark/movies/2001-a-space-odyssey/" target="_blank" rel="noopener">2001: A Space Odyssey</a></h2>
     <p class="meta">
@@ -67,7 +75,7 @@
     
   </article>
   
-  <article class="film" data-title="7 Women" data-group>
+  <article class="film" data-title="7 Women" data-runtime="87" data-group>
     <img src="posters/d32a0967cb8e17d2.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005139-7-women/" target="_blank" rel="noopener">7 Women</a></h2>
     <p class="meta">
@@ -91,7 +99,7 @@
     
   </article>
   
-  <article class="film" data-title="Accident" data-group>
+  <article class="film" data-title="Accident" data-runtime="105" data-group>
     <img src="posters/412c0a040802baae.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/accident-2026" target="_blank" rel="noopener">Accident</a></h2>
     <p class="meta">
@@ -175,7 +183,7 @@
     
   </article>
   
-  <article class="film" data-title="All of a Sudden" data-group>
+  <article class="film" data-title="All of a Sudden" data-runtime="" data-group>
     <img src="posters/4937ac0692729151.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/all-of-a-sudden" target="_blank" rel="noopener">All of a Sudden</a></h2>
     <p class="meta">
@@ -292,19 +300,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - EBM" data-group>
-        <h4>Film at Lincoln Center - EBM</h4>
-        <a class="time" data-start="2027-01-07T12:10" href="https://purchase.filmlinc.org/85820/85852" target="_blank" rel="noopener">12:10 pm</a><a class="time" data-start="2027-01-07T19:00" href="https://purchase.filmlinc.org/85820/85853" target="_blank" rel="noopener">7:00 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Angelika Members Exclusive Mystery Screening At Village East: January 6" data-group>
+  <article class="film" data-title="Angelika Members Exclusive Mystery Screening At Village East: January 6" data-runtime="119" data-group>
     <img src="posters/9b38c7207616b95b.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/villageeast/movies/details/angelika-members-exclusive-mystery-screening-at-village-east-january-6" target="_blank" rel="noopener">Angelika Members Exclusive Mystery Screening At Village East: January 6</a></h2>
     <p class="meta">
@@ -328,31 +326,7 @@
     
   </article>
   
-  <article class="film" data-title="Animal Kingdom" data-group>
-    <img src="posters/f5666df267c9e3d1.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005167-animal-kingdom/" target="_blank" rel="noopener">Animal Kingdom</a></h2>
-    <p class="meta">
-      <span>2010</span>
-      <span>113 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. David Michôd</p>
-    
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-08T22:15" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31794" target="_blank" rel="noopener">10:15 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Artificial" data-group>
+  <article class="film" data-title="Artificial" data-runtime="140" data-group>
     <img src="posters/231ad926a721a724.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/nyc/movies/details/artificial-in-35mm" target="_blank" rel="noopener">Artificial</a></h2>
     <p class="meta">
@@ -434,79 +408,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-07T10:05" href="https://angelikafilmcenter.com/nyc/sessions/84476/HO00009465" target="_blank" rel="noopener">10:05 am</a><a class="time" data-start="2027-01-07T11:05" href="https://angelikafilmcenter.com/nyc/sessions/84491/HO00009464" target="_blank" rel="noopener">11:05 am <small>35mm</small></a><a class="time" data-start="2027-01-07T12:25" href="https://angelikafilmcenter.com/nyc/sessions/84320/HO00009464" target="_blank" rel="noopener">12:25 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T13:20" href="https://angelikafilmcenter.com/nyc/sessions/84477/HO00009465" target="_blank" rel="noopener">1:20 pm</a><a class="time" data-start="2027-01-07T14:20" href="https://angelikafilmcenter.com/nyc/sessions/84490/HO00009464" target="_blank" rel="noopener">2:20 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T15:35" href="https://angelikafilmcenter.com/nyc/sessions/84323/HO00009464" target="_blank" rel="noopener">3:35 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T16:30" href="https://angelikafilmcenter.com/nyc/sessions/84478/HO00009465" target="_blank" rel="noopener">4:30 pm</a><a class="time" data-start="2027-01-07T17:30" href="https://angelikafilmcenter.com/nyc/sessions/84487/HO00009464" target="_blank" rel="noopener">5:30 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T18:45" href="https://angelikafilmcenter.com/nyc/sessions/84322/HO00009464" target="_blank" rel="noopener">6:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T19:45" href="https://angelikafilmcenter.com/nyc/sessions/84479/HO00009465" target="_blank" rel="noopener">7:45 pm</a><a class="time" data-start="2027-01-07T20:45" href="https://angelikafilmcenter.com/nyc/sessions/84486/HO00009464" target="_blank" rel="noopener">8:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T21:55" href="https://angelikafilmcenter.com/nyc/sessions/84321/HO00009464" target="_blank" rel="noopener">9:55 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-08T11:05" href="https://angelikafilmcenter.com/nyc/sessions/84555/HO00009464" target="_blank" rel="noopener">11:05 am <small>35mm</small></a><a class="time" data-start="2027-01-08T12:25" href="https://angelikafilmcenter.com/nyc/sessions/84500/HO00009464" target="_blank" rel="noopener">12:25 pm <small>35mm</small></a><a class="time" data-start="2027-01-08T14:20" href="https://angelikafilmcenter.com/nyc/sessions/84554/HO00009464" target="_blank" rel="noopener">2:20 pm <small>35mm</small></a><a class="time" data-start="2027-01-08T15:35" href="https://angelikafilmcenter.com/nyc/sessions/84499/HO00009464" target="_blank" rel="noopener">3:35 pm <small>35mm</small></a><a class="time" data-start="2027-01-08T17:30" href="https://angelikafilmcenter.com/nyc/sessions/84553/HO00009464" target="_blank" rel="noopener">5:30 pm <small>35mm</small></a><a class="time" data-start="2027-01-08T18:45" href="https://angelikafilmcenter.com/nyc/sessions/84497/HO00009464" target="_blank" rel="noopener">6:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-08T20:45" href="https://angelikafilmcenter.com/nyc/sessions/84552/HO00009464" target="_blank" rel="noopener">8:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-08T21:55" href="https://angelikafilmcenter.com/nyc/sessions/84498/HO00009464" target="_blank" rel="noopener">9:55 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-09T11:05" href="https://angelikafilmcenter.com/nyc/sessions/84559/HO00009464" target="_blank" rel="noopener">11:05 am <small>35mm</small></a><a class="time" data-start="2027-01-09T12:25" href="https://angelikafilmcenter.com/nyc/sessions/84501/HO00009464" target="_blank" rel="noopener">12:25 pm <small>35mm</small></a><a class="time" data-start="2027-01-09T14:20" href="https://angelikafilmcenter.com/nyc/sessions/84556/HO00009464" target="_blank" rel="noopener">2:20 pm <small>35mm</small></a><a class="time" data-start="2027-01-09T15:35" href="https://angelikafilmcenter.com/nyc/sessions/84502/HO00009464" target="_blank" rel="noopener">3:35 pm <small>35mm</small></a><a class="time" data-start="2027-01-09T17:30" href="https://angelikafilmcenter.com/nyc/sessions/84558/HO00009464" target="_blank" rel="noopener">5:30 pm <small>35mm</small></a><a class="time" data-start="2027-01-09T18:45" href="https://angelikafilmcenter.com/nyc/sessions/84504/HO00009464" target="_blank" rel="noopener">6:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-09T20:45" href="https://angelikafilmcenter.com/nyc/sessions/84557/HO00009464" target="_blank" rel="noopener">8:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-09T21:55" href="https://angelikafilmcenter.com/nyc/sessions/84503/HO00009464" target="_blank" rel="noopener">9:55 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-10T11:05" href="https://angelikafilmcenter.com/nyc/sessions/84563/HO00009464" target="_blank" rel="noopener">11:05 am <small>35mm</small></a><a class="time" data-start="2027-01-10T12:25" href="https://angelikafilmcenter.com/nyc/sessions/84505/HO00009464" target="_blank" rel="noopener">12:25 pm <small>35mm</small></a><a class="time" data-start="2027-01-10T14:20" href="https://angelikafilmcenter.com/nyc/sessions/84560/HO00009464" target="_blank" rel="noopener">2:20 pm <small>35mm</small></a><a class="time" data-start="2027-01-10T15:35" href="https://angelikafilmcenter.com/nyc/sessions/84506/HO00009464" target="_blank" rel="noopener">3:35 pm <small>35mm</small></a><a class="time" data-start="2027-01-10T17:30" href="https://angelikafilmcenter.com/nyc/sessions/84562/HO00009464" target="_blank" rel="noopener">5:30 pm <small>35mm</small></a><a class="time" data-start="2027-01-10T18:45" href="https://angelikafilmcenter.com/nyc/sessions/84508/HO00009464" target="_blank" rel="noopener">6:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-10T20:45" href="https://angelikafilmcenter.com/nyc/sessions/84561/HO00009464" target="_blank" rel="noopener">8:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-10T21:55" href="https://angelikafilmcenter.com/nyc/sessions/84507/HO00009464" target="_blank" rel="noopener">9:55 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-11" data-group>
-      <h3>Mon Jan 11</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-11T12:25" href="https://angelikafilmcenter.com/nyc/sessions/84509/HO00009464" target="_blank" rel="noopener">12:25 pm <small>35mm</small></a><a class="time" data-start="2027-01-11T15:35" href="https://angelikafilmcenter.com/nyc/sessions/84510/HO00009464" target="_blank" rel="noopener">3:35 pm <small>35mm</small></a><a class="time" data-start="2027-01-11T18:45" href="https://angelikafilmcenter.com/nyc/sessions/84512/HO00009464" target="_blank" rel="noopener">6:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-11T21:55" href="https://angelikafilmcenter.com/nyc/sessions/84511/HO00009464" target="_blank" rel="noopener">9:55 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-12" data-group>
-      <h3>Tue Jan 12</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-12T12:25" href="https://angelikafilmcenter.com/nyc/sessions/84513/HO00009464" target="_blank" rel="noopener">12:25 pm <small>35mm</small></a><a class="time" data-start="2027-01-12T15:35" href="https://angelikafilmcenter.com/nyc/sessions/84514/HO00009464" target="_blank" rel="noopener">3:35 pm <small>35mm</small></a><a class="time" data-start="2027-01-12T18:45" href="https://angelikafilmcenter.com/nyc/sessions/84516/HO00009464" target="_blank" rel="noopener">6:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-12T21:55" href="https://angelikafilmcenter.com/nyc/sessions/84515/HO00009464" target="_blank" rel="noopener">9:55 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-13" data-group>
-      <h3>Wed Jan 13</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-13T12:25" href="https://angelikafilmcenter.com/nyc/sessions/84517/HO00009464" target="_blank" rel="noopener">12:25 pm <small>35mm</small></a><a class="time" data-start="2027-01-13T15:35" href="https://angelikafilmcenter.com/nyc/sessions/84518/HO00009464" target="_blank" rel="noopener">3:35 pm <small>35mm</small></a><a class="time" data-start="2027-01-13T18:45" href="https://angelikafilmcenter.com/nyc/sessions/84520/HO00009464" target="_blank" rel="noopener">6:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-13T21:55" href="https://angelikafilmcenter.com/nyc/sessions/84519/HO00009464" target="_blank" rel="noopener">9:55 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Assault on Precinct 13" data-group>
+  <article class="film" data-title="Assault on Precinct 13" data-runtime="91" data-group>
     <img src="posters/a44fcdf00f560b91.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999002148-assault-on-precinct-13/" target="_blank" rel="noopener">Assault on Precinct 13</a></h2>
     <p class="meta">
@@ -538,19 +442,9 @@
       
     </section>
     
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T22:00" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31814" target="_blank" rel="noopener">10:00 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Avengers: Doomsday" data-group>
+  <article class="film" data-title="Avengers: Doomsday" data-runtime="151" data-group>
     <img src="posters/f08ef8cbe0a86175.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/villageeast/movies/details/avengers-doomsday" target="_blank" rel="noopener">Avengers: Doomsday</a></h2>
     <p class="meta">
@@ -647,19 +541,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Village East by Angelika" data-group>
-        <h4>Village East by Angelika</h4>
-        <a class="time" data-start="2027-01-07T11:00" href="https://angelikafilmcenter.com/villageeast/sessions/85685/HO00008763" target="_blank" rel="noopener">11:00 am</a><a class="time" data-start="2027-01-07T14:15" href="https://angelikafilmcenter.com/villageeast/sessions/85686/HO00008763" target="_blank" rel="noopener">2:15 pm</a><a class="time" data-start="2027-01-07T15:50" href="https://angelikafilmcenter.com/villageeast/sessions/85680/HO00008763" target="_blank" rel="noopener">3:50 pm</a><a class="time" data-start="2027-01-07T19:05" href="https://angelikafilmcenter.com/villageeast/sessions/85678/HO00008763" target="_blank" rel="noopener">7:05 pm</a><a class="time" data-start="2027-01-07T22:20" href="https://angelikafilmcenter.com/villageeast/sessions/85679/HO00008763" target="_blank" rel="noopener">10:20 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Batman Returns" data-group>
+  <article class="film" data-title="Batman Returns" data-runtime="126" data-group>
     <img src="posters/40a171a350b01725.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999003758-batman-returns/" target="_blank" rel="noopener">Batman Returns</a></h2>
     <p class="meta">
@@ -683,7 +567,7 @@
     
   </article>
   
-  <article class="film" data-title="Black Christmas" data-group>
+  <article class="film" data-title="Black Christmas" data-runtime="98" data-group>
     <img src="posters/7dc7f2fb0a0bb0af.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/black-christmas/" target="_blank" rel="noopener">Black Christmas</a></h2>
     <p class="meta">
@@ -717,7 +601,7 @@
     
   </article>
   
-  <article class="film" data-title="Black Narcissus" data-group>
+  <article class="film" data-title="Black Narcissus" data-runtime="101" data-group>
     <img src="posters/1b97a6fccdf79fc8.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999002347-black-narcissus/" target="_blank" rel="noopener">Black Narcissus</a></h2>
     <p class="meta">
@@ -741,7 +625,7 @@
     
   </article>
   
-  <article class="film" data-title="Blade Runner: The Final Cut" data-group>
+  <article class="film" data-title="Blade Runner: The Final Cut" data-runtime="117" data-group>
     <img src="posters/cb40963c022c5258.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000718-blade-runner-the-final-cut/" target="_blank" rel="noopener">Blade Runner: The Final Cut</a></h2>
     <p class="meta">
@@ -775,7 +659,7 @@
     
   </article>
   
-  <article class="film" data-title="Boogie Nights" data-group>
+  <article class="film" data-title="Boogie Nights" data-runtime="155" data-group>
     <img src="posters/9f607820f3b17097.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001236-boogie-nights/" target="_blank" rel="noopener">Boogie Nights</a></h2>
     <p class="meta">
@@ -799,7 +683,7 @@
     
   </article>
   
-  <article class="film" data-title="Carol" data-group>
+  <article class="film" data-title="Carol" data-runtime="118" data-group>
     <img src="posters/c6cd090e064e9116.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000605-carol-dcp/" target="_blank" rel="noopener">Carol</a></h2>
     <p class="meta">
@@ -823,7 +707,7 @@
     
   </article>
   
-  <article class="film" data-title="Chicago" data-group>
+  <article class="film" data-title="Chicago" data-runtime="113" data-group>
     <img src="posters/3b24628bd916bcc0.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/villageeast/movies/details/chicago" target="_blank" rel="noopener">Chicago</a></h2>
     <p class="meta">
@@ -847,7 +731,7 @@
     
   </article>
   
-  <article class="film" data-title="Chronovisor" data-group>
+  <article class="film" data-title="Chronovisor" data-runtime="100" data-group>
     <img src="posters/b3e796755e61caaf.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005130-chronovisor/" target="_blank" rel="noopener">Chronovisor</a></h2>
     <p class="meta">
@@ -881,7 +765,7 @@
     
   </article>
   
-  <article class="film" data-title="Climax" data-group>
+  <article class="film" data-title="Climax" data-runtime="97" data-group>
     <img src="posters/973fc5692e4c2fe5.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001814-climax/" target="_blank" rel="noopener">Climax</a></h2>
     <p class="meta">
@@ -905,7 +789,7 @@
     
   </article>
   
-  <article class="film" data-title="Club Kid" data-group>
+  <article class="film" data-title="Club Kid" data-runtime="122" data-group>
     <img src="posters/a2cdac1e2fc4297a.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/nyc/movies/details/club-kid" target="_blank" rel="noopener">Club Kid</a></h2>
     <p class="meta">
@@ -987,53 +871,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Village East by Angelika" data-group>
-        <h4>Village East by Angelika</h4>
-        <a class="time" data-start="2027-01-07T11:15" href="https://angelikafilmcenter.com/villageeast/sessions/85587/HO00009253" target="_blank" rel="noopener">11:15 am</a><a class="time" data-start="2027-01-07T14:00" href="https://angelikafilmcenter.com/villageeast/sessions/85588/HO00009253" target="_blank" rel="noopener">2:00 pm</a><a class="time" data-start="2027-01-07T16:45" href="https://angelikafilmcenter.com/villageeast/sessions/85589/HO00009253" target="_blank" rel="noopener">4:45 pm</a><a class="time" data-start="2027-01-07T19:30" href="https://angelikafilmcenter.com/villageeast/sessions/85590/HO00009253" target="_blank" rel="noopener">7:30 pm</a><a class="time" data-start="2027-01-07T22:15" href="https://angelikafilmcenter.com/villageeast/sessions/85591/HO00009253" target="_blank" rel="noopener">10:15 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="The Conformist" data-group>
-    <img src="posters/72d4028e115c6945.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999001040-the-conformist/" target="_blank" rel="noopener">The Conformist</a></h2>
-    <p class="meta">
-      <span>1970</span>
-      <span>113 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Bernardo Bertolucci</p>
-    
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-08T14:15" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31788" target="_blank" rel="noopener">2:15 pm</a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time sold-out" data-start="2027-01-09T18:00" href="https://metrograph.com/film/9999001040-the-conformist/" target="_blank" rel="noopener">6:00 pm <small>sold out</small></a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Coward" data-group>
+  <article class="film" data-title="Coward" data-runtime="120" data-group>
     <img src="posters/ce5d9a8562748366.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/coward/" target="_blank" rel="noopener">Coward</a></h2>
     <p class="meta">
@@ -1117,7 +957,7 @@
     
   </article>
   
-  <article class="film" data-title="The Day He Arrives" data-group>
+  <article class="film" data-title="The Day He Arrives" data-runtime="90" data-group>
     <img src="posters/ea1e706d9ea50a6b.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005152-the-day-he-arrives/" target="_blank" rel="noopener">The Day He Arrives</a></h2>
     <p class="meta">
@@ -1141,31 +981,7 @@
     
   </article>
   
-  <article class="film" data-title="Day in Country + La Pivellina" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/day-in-country-la-pivellina/" target="_blank" rel="noopener">Day in Country + La Pivellina</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-08T15:00" href="https://purchase.filmlinc.org/85692/85693" target="_blank" rel="noopener">3:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="The Day She Returns" data-group>
+  <article class="film" data-title="The Day She Returns" data-runtime="84" data-group>
     <img src="posters/ebab13459671589f.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005144-the-day-she-returns/" target="_blank" rel="noopener">The Day She Returns</a></h2>
     <p class="meta">
@@ -1189,7 +1005,7 @@
     
   </article>
   
-  <article class="film" data-title="The Debut" data-group>
+  <article class="film" data-title="The Debut" data-runtime="105" data-group>
     <img src="posters/adb5ec1e7dd67b8d.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/nyc/movies/details/the-debut" target="_blank" rel="noopener">The Debut</a></h2>
     <p class="meta">
@@ -1286,24 +1102,14 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-07T10:00" href="https://angelikafilmcenter.com/nyc/sessions/84480/HO00009390" target="_blank" rel="noopener">10:00 am</a><a class="time" data-start="2027-01-07T11:20" href="https://angelikafilmcenter.com/nyc/sessions/84355/HO00009409" target="_blank" rel="noopener">11:20 am <small>35mm</small></a><a class="time" data-start="2027-01-07T12:30" href="https://angelikafilmcenter.com/nyc/sessions/84481/HO00009390" target="_blank" rel="noopener">12:30 pm</a><a class="time" data-start="2027-01-07T13:50" href="https://angelikafilmcenter.com/nyc/sessions/84356/HO00009409" target="_blank" rel="noopener">1:50 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T15:00" href="https://angelikafilmcenter.com/nyc/sessions/84482/HO00009390" target="_blank" rel="noopener">3:00 pm</a><a class="time" data-start="2027-01-07T16:25" href="https://angelikafilmcenter.com/nyc/sessions/84357/HO00009409" target="_blank" rel="noopener">4:25 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T17:35" href="https://angelikafilmcenter.com/nyc/sessions/84483/HO00009390" target="_blank" rel="noopener">5:35 pm</a><a class="time" data-start="2027-01-07T19:00" href="https://angelikafilmcenter.com/nyc/sessions/84359/HO00009409" target="_blank" rel="noopener">7:00 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T20:15" href="https://angelikafilmcenter.com/nyc/sessions/84484/HO00009391" target="_blank" rel="noopener">8:15 pm <small>Open Captions</small></a><a class="time" data-start="2027-01-07T21:35" href="https://angelikafilmcenter.com/nyc/sessions/84358/HO00009409" target="_blank" rel="noopener">9:35 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="The Devils" data-group>
-    <img src="posters/be7f156f5acf889c.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005171-the-devils/" target="_blank" rel="noopener">The Devils</a></h2>
+  <article class="film" data-title="The Devils" data-runtime="114" data-group>
+    <img src="posters/4cc3f280440c4268.webp" alt="" loading="lazy" decoding="async">
+    <h2><a href="https://www.ifccenter.com/films/the-devils/" target="_blank" rel="noopener">The Devils</a></h2>
     <p class="meta">
       <span>1971</span>
-      <span>111 min</span>
+      <span>114 min</span>
       
       
     </p>
@@ -1380,19 +1186,9 @@
       
     </section>
     
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-09T22:30" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31802" target="_blank" rel="noopener">10:30 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Die Hard With A Vengeance" data-group>
+  <article class="film" data-title="Die Hard With A Vengeance" data-runtime="128" data-group>
     <img src="posters/472a0d7278bc900d.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000254-die-hard-with-a-vengeance/" target="_blank" rel="noopener">Die Hard With A Vengeance</a></h2>
     <p class="meta">
@@ -1416,7 +1212,7 @@
     
   </article>
   
-  <article class="film" data-title="Dune: Part Three" data-group>
+  <article class="film" data-title="Dune: Part Three" data-runtime="150" data-group>
     <img src="posters/cf302da83727837b.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/villageeast/movies/details/dune-part-three-in-70mm" target="_blank" rel="noopener">Dune: Part Three</a></h2>
     <p class="meta">
@@ -1513,19 +1309,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Village East by Angelika" data-group>
-        <h4>Village East by Angelika</h4>
-        <a class="time" data-start="2027-01-07T11:10" href="https://angelikafilmcenter.com/villageeast/sessions/85502/HO00008807" target="_blank" rel="noopener">11:10 am <small>70mm, Jaffe Art Theatre</small></a><a class="time" data-start="2027-01-07T12:30" href="https://angelikafilmcenter.com/villageeast/sessions/85674/HO00008803" target="_blank" rel="noopener">12:30 pm</a><a class="time" data-start="2027-01-07T14:40" href="https://angelikafilmcenter.com/villageeast/sessions/85503/HO00008807" target="_blank" rel="noopener">2:40 pm <small>70mm, Jaffe Art Theatre</small></a><a class="time" data-start="2027-01-07T18:00" href="https://angelikafilmcenter.com/villageeast/sessions/85504/HO00008807" target="_blank" rel="noopener">6:00 pm <small>70mm, Jaffe Art Theatre</small></a><a class="time" data-start="2027-01-07T21:20" href="https://angelikafilmcenter.com/villageeast/sessions/85505/HO00008807" target="_blank" rel="noopener">9:20 pm <small>70mm, Jaffe Art Theatre</small></a><a class="time" data-start="2027-01-07T22:00" href="https://angelikafilmcenter.com/villageeast/sessions/85676/HO00008803" target="_blank" rel="noopener">10:00 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Elsinore" data-group>
+  <article class="film" data-title="Elsinore" data-runtime="111" data-group>
     <img src="posters/7811baca03baf090.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/villageeast/movies/details/elsinore" target="_blank" rel="noopener">Elsinore</a></h2>
     <p class="meta">
@@ -1607,19 +1393,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Village East by Angelika" data-group>
-        <h4>Village East by Angelika</h4>
-        <a class="time" data-start="2027-01-07T11:45" href="https://angelikafilmcenter.com/villageeast/sessions/85592/HO00009266" target="_blank" rel="noopener">11:45 am</a><a class="time" data-start="2027-01-07T14:15" href="https://angelikafilmcenter.com/villageeast/sessions/85593/HO00009266" target="_blank" rel="noopener">2:15 pm</a><a class="time" data-start="2027-01-07T16:50" href="https://angelikafilmcenter.com/villageeast/sessions/85594/HO00009266" target="_blank" rel="noopener">4:50 pm</a><a class="time" data-start="2027-01-07T19:25" href="https://angelikafilmcenter.com/villageeast/sessions/85595/HO00009266" target="_blank" rel="noopener">7:25 pm</a><a class="time" data-start="2027-01-07T22:00" href="https://angelikafilmcenter.com/villageeast/sessions/85596/HO00009266" target="_blank" rel="noopener">10:00 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Eyes Wide Shut" data-group>
+  <article class="film" data-title="Eyes Wide Shut" data-runtime="159" data-group>
     <img src="posters/3898fe53141eadd4.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000045-eyes-wide-shut/" target="_blank" rel="noopener">Eyes Wide Shut</a></h2>
     <p class="meta">
@@ -1663,7 +1439,7 @@
     
   </article>
   
-  <article class="film" data-title="Fanny and Alexander (Theatrical version)" data-group>
+  <article class="film" data-title="Fanny and Alexander (Theatrical version)" data-runtime="188" data-group>
     <img src="posters/c70b42adb924a925.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999003566-fanny-and-alexander-theatrical-version/" target="_blank" rel="noopener">Fanny and Alexander (Theatrical version)</a></h2>
     <p class="meta">
@@ -1687,7 +1463,7 @@
     
   </article>
   
-  <article class="film" data-title="Fantasia" data-group>
+  <article class="film" data-title="Fantasia" data-runtime="125" data-group>
     <img src="posters/d6b23d3e7d4551b1.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999004578-fantasia/" target="_blank" rel="noopener">Fantasia</a></h2>
     <p class="meta">
@@ -1711,7 +1487,7 @@
     
   </article>
   
-  <article class="film" data-title="Fatherland" data-group>
+  <article class="film" data-title="Fatherland" data-runtime="" data-group>
     <img src="posters/0873114877c3a8c5.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/fatherland" target="_blank" rel="noopener">Fatherland</a></h2>
     <p class="meta">
@@ -1729,11 +1505,6 @@
       <div class="venue" data-theater="Film Forum" data-group>
         <h4>Film Forum</h4>
         <a class="time" data-start="2026-12-31T12:40" href="https://filmforum.org/film/fatherland" target="_blank" rel="noopener">12:40 pm</a><a class="time" data-start="2026-12-31T16:50" href="https://filmforum.org/film/fatherland" target="_blank" rel="noopener">4:50 pm</a><a class="time" data-start="2026-12-31T18:45" href="https://filmforum.org/film/fatherland" target="_blank" rel="noopener">6:45 pm</a>
-      </div>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - EBM" data-group>
-        <h4>Film at Lincoln Center - EBM</h4>
-        <a class="time" data-start="2026-12-31T13:00" href="https://purchase.filmlinc.org/84774/85739" target="_blank" rel="noopener">1:00 pm</a>
       </div>
       
     </section>
@@ -1800,31 +1571,7 @@
     
   </article>
   
-  <article class="film" data-title="Femme Fatale" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/femme-fatale/" target="_blank" rel="noopener">Femme Fatale</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-09T15:00" href="https://purchase.filmlinc.org/85700/85701" target="_blank" rel="noopener">3:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Filipiñana" data-group>
+  <article class="film" data-title="Filipiñana" data-runtime="" data-group>
     <img src="posters/ca742a5591bb8bab.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/filipinana" target="_blank" rel="noopener">Filipiñana</a></h2>
     <p class="meta">
@@ -1848,7 +1595,7 @@
     
   </article>
   
-  <article class="film" data-title="The Friend&#39;s House Is Here" data-group>
+  <article class="film" data-title="The Friend&#39;s House Is Here" data-runtime="" data-group>
     <img src="posters/c4dce83268727c6c.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/the-friends-house-is-here" target="_blank" rel="noopener">The Friend&#39;s House Is Here</a></h2>
     <p class="meta">
@@ -1872,7 +1619,7 @@
     
   </article>
   
-  <article class="film" data-title="From Russia with Love" data-group>
+  <article class="film" data-title="From Russia with Love" data-runtime="115" data-group>
     <img src="posters/2ab8c3e584861c2b.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999003312-from-russia-with-love/" target="_blank" rel="noopener">From Russia with Love</a></h2>
     <p class="meta">
@@ -1896,7 +1643,7 @@
     
   </article>
   
-  <article class="film" data-title="Funny Games" data-group>
+  <article class="film" data-title="Funny Games" data-runtime="109" data-group>
     <img src="posters/c7a1dbc479dd21aa.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/funny-games/" target="_blank" rel="noopener">Funny Games</a></h2>
     <p class="meta">
@@ -1930,7 +1677,7 @@
     
   </article>
   
-  <article class="film" data-title="The General" data-group>
+  <article class="film" data-title="The General" data-runtime="79" data-group>
     <img src="posters/39e0594e0270f4ae.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/the-general-ffjr-2027" target="_blank" rel="noopener">The General</a></h2>
     <p class="meta">
@@ -1954,7 +1701,7 @@
     
   </article>
   
-  <article class="film" data-title="Gertrud" data-group>
+  <article class="film" data-title="Gertrud" data-runtime="116" data-group>
     <img src="posters/2fc28bb801426531.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005150-gertrud/" target="_blank" rel="noopener">Gertrud</a></h2>
     <p class="meta">
@@ -1978,7 +1725,7 @@
     
   </article>
   
-  <article class="film" data-title="The Godfather Part II" data-group>
+  <article class="film" data-title="The Godfather Part II" data-runtime="202" data-group>
     <img src="posters/9bd55f5e0aaa28b9.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999003350-the-godfather-part-ii/" target="_blank" rel="noopener">The Godfather Part II</a></h2>
     <p class="meta">
@@ -2002,31 +1749,7 @@
     
   </article>
   
-  <article class="film" data-title="The Gold Rush" data-group>
-    <img src="posters/d81f87a390272615.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999004627-the-gold-rush/" target="_blank" rel="noopener">The Gold Rush</a></h2>
-    <p class="meta">
-      <span>1925</span>
-      <span>95 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Charlie Chaplin</p>
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-09T11:15" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31797" target="_blank" rel="noopener">11:15 am</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Goodbye South, Goodbye" data-group>
+  <article class="film" data-title="Goodbye South, Goodbye" data-runtime="" data-group>
     
     <h2><a href="https://www.filmlinc.org/films/goodbye-south-goodbye/" target="_blank" rel="noopener">Goodbye South, Goodbye</a></h2>
     <p class="meta">
@@ -2098,53 +1821,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-07T13:00" href="https://purchase.filmlinc.org/85306/85331" target="_blank" rel="noopener">1:00 pm</a><a class="time" data-start="2027-01-07T15:30" href="https://purchase.filmlinc.org/85306/85332" target="_blank" rel="noopener">3:30 pm</a><a class="time" data-start="2027-01-07T18:00" href="https://purchase.filmlinc.org/85306/85333" target="_blank" rel="noopener">6:00 pm</a><a class="time" data-start="2027-01-07T20:30" href="https://purchase.filmlinc.org/85306/85334" target="_blank" rel="noopener">8:30 pm</a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-11" data-group>
-      <h3>Mon Jan 11</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-11T16:30" href="https://purchase.filmlinc.org/85306/85732" target="_blank" rel="noopener">4:30 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Goodbye, Dragon Inn" data-group>
-    <img src="posters/3794b9cc14be34b9.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999000006-goodbye-dragon-inn/" target="_blank" rel="noopener">Goodbye, Dragon Inn</a></h2>
-    <p class="meta">
-      <span>2003</span>
-      <span>82 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Tsai Ming-liang</p>
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T12:50" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31815" target="_blank" rel="noopener">12:50 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="The Grandmaster [Extended Hong Kong Cut]" data-group>
+  <article class="film" data-title="The Grandmaster [Extended Hong Kong Cut]" data-runtime="130" data-group>
     <img src="posters/956fb8e1cb50c8da.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001260-the-grandmaster-extended-hong-kong-cut/" target="_blank" rel="noopener">The Grandmaster [Extended Hong Kong Cut]</a></h2>
     <p class="meta">
@@ -2178,7 +1857,7 @@
     
   </article>
   
-  <article class="film" data-title="Gremlins" data-group>
+  <article class="film" data-title="Gremlins" data-runtime="106" data-group>
     <img src="posters/3ad04d902a327314.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/gremlins/" target="_blank" rel="noopener">Gremlins</a></h2>
     <p class="meta">
@@ -2212,31 +1891,7 @@
     
   </article>
   
-  <article class="film" data-title="Halle Lindholm selects You, the Living" data-group>
-    <img src="posters/389775a30049de6a.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005172-halle-lindholm-selects-you-the-living/" target="_blank" rel="noopener">Halle Lindholm selects You, the Living</a></h2>
-    <p class="meta">
-      <span>2007</span>
-      <span>95 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Roy Andersson</p>
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T12:45" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31809" target="_blank" rel="noopener">12:45 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="The History of Concrete" data-group>
+  <article class="film" data-title="The History of Concrete" data-runtime="101" data-group>
     <img src="posters/4b8ed182e84ca0b9.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/the-history-of-concrete/" target="_blank" rel="noopener">The History of Concrete</a></h2>
     <p class="meta">
@@ -2320,31 +1975,7 @@
     
   </article>
   
-  <article class="film" data-title="The Hole" data-group>
-    <img src="posters/9126e67dc673e7a2.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999000265-the-hole/" target="_blank" rel="noopener">The Hole</a></h2>
-    <p class="meta">
-      <span>1998</span>
-      <span>89 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Tsai Ming-liang</p>
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T19:50" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31812" target="_blank" rel="noopener">7:50 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="The Housemaid" data-group>
+  <article class="film" data-title="The Housemaid" data-runtime="108" data-group>
     <img src="posters/edd8ec3c55ecc2e5.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999003128-the-housemaid/" target="_blank" rel="noopener">The Housemaid</a></h2>
     <p class="meta">
@@ -2368,7 +1999,7 @@
     
   </article>
   
-  <article class="film" data-title="The Hudsucker Proxy" data-group>
+  <article class="film" data-title="The Hudsucker Proxy" data-runtime="111" data-group>
     <img src="posters/8cec3bccefc13a9b.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001225-the-hudsucker-proxy/" target="_blank" rel="noopener">The Hudsucker Proxy</a></h2>
     <p class="meta">
@@ -2392,55 +2023,7 @@
     
   </article>
   
-  <article class="film" data-title="The Hunt for Red October" data-group>
-    <img src="posters/3a2ef5522f2b2977.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005173-the-hunt-for-red-october/" target="_blank" rel="noopener">The Hunt for Red October</a></h2>
-    <p class="meta">
-      <span>1990</span>
-      <span>135 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. John McTiernan</p>
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T14:35" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31816" target="_blank" rel="noopener">2:35 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="I Can No Longer Hear Guitar" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/i-can-no-longer-hear-guitar/" target="_blank" rel="noopener">I Can No Longer Hear Guitar</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-08T20:45" href="https://purchase.filmlinc.org/85696/85697" target="_blank" rel="noopener">8:45 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Ikiru" data-group>
+  <article class="film" data-title="Ikiru" data-runtime="143" data-group>
     <img src="posters/90125d62f9e5ddd4.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000381-ikiru/" target="_blank" rel="noopener">Ikiru</a></h2>
     <p class="meta">
@@ -2464,7 +2047,7 @@
     
   </article>
   
-  <article class="film" data-title="Il Posto" data-group>
+  <article class="film" data-title="Il Posto" data-runtime="93" data-group>
     <img src="posters/3856d3da6763b2eb.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005162-il-posto/" target="_blank" rel="noopener">Il Posto</a></h2>
     <p class="meta">
@@ -2488,7 +2071,7 @@
     
   </article>
   
-  <article class="film" data-title="Imitation of Life" data-group>
+  <article class="film" data-title="Imitation of Life" data-runtime="125" data-group>
     <img src="posters/6865656554c8b051.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000223-imitation-of-life/" target="_blank" rel="noopener">Imitation of Life</a></h2>
     <p class="meta">
@@ -2512,55 +2095,7 @@
     
   </article>
   
-  <article class="film" data-title="In the Realm of the Senses" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/in-the-realm-of-the-senses/" target="_blank" rel="noopener">In the Realm of the Senses</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-12" data-group>
-      <h3>Tue Jan 12</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-12T20:45" href="https://purchase.filmlinc.org/85718/85719" target="_blank" rel="noopener">8:45 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Joie de vivre" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/joie-de-vivre/" target="_blank" rel="noopener">Joie de vivre</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-10T12:00" href="https://purchase.filmlinc.org/85706/85707" target="_blank" rel="noopener">12:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Josephine" data-group>
+  <article class="film" data-title="Josephine" data-runtime="119" data-group>
     <img src="posters/15e1c7959093a097.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/josephine/" target="_blank" rel="noopener">Josephine</a></h2>
     <p class="meta">
@@ -2634,7 +2169,7 @@
     
   </article>
   
-  <article class="film" data-title="Jumanji: Open World" data-group>
+  <article class="film" data-title="Jumanji: Open World" data-runtime="121" data-group>
     <img src="posters/ae6ef20536383e2e.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://nitehawkcinema.com/prospectpark/movies/jumanji-open-world/" target="_blank" rel="noopener">Jumanji: Open World</a></h2>
     <p class="meta">
@@ -2678,31 +2213,7 @@
     
   </article>
   
-  <article class="film" data-title="King Kong" data-group>
-    <img src="posters/21efff816b0c9ea5.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999000269-king-kong/" target="_blank" rel="noopener">King Kong</a></h2>
-    <p class="meta">
-      <span>1933</span>
-      <span>100 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Merian C. Cooper, Ernest B. Schoedsack</p>
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-09T15:50" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31806" target="_blank" rel="noopener">3:50 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Kohlhiesel&#39;s Daughters" data-group>
+  <article class="film" data-title="Kohlhiesel&#39;s Daughters" data-runtime="65" data-group>
     <img src="posters/52738b30a2c0f0b2.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/kohlhiesels-daughters-silent-lubitsch" target="_blank" rel="noopener">Kohlhiesel&#39;s Daughters</a></h2>
     <p class="meta">
@@ -2726,31 +2237,7 @@
     
   </article>
   
-  <article class="film" data-title="La belle noiseuse" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/la-belle-noiseuse/" target="_blank" rel="noopener">La belle noiseuse</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-12" data-group>
-      <h3>Tue Jan 12</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-12T16:00" href="https://purchase.filmlinc.org/85716/85717" target="_blank" rel="noopener">4:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="La Bola Negra" data-group>
+  <article class="film" data-title="La Bola Negra" data-runtime="159" data-group>
     <img src="posters/bda1e8f31db9b352.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/la-bola-negra/" target="_blank" rel="noopener">La Bola Negra</a></h2>
     <p class="meta">
@@ -2824,7 +2311,7 @@
     
   </article>
   
-  <article class="film" data-title="La Gradiva" data-group>
+  <article class="film" data-title="La Gradiva" data-runtime="145" data-group>
     <img src="posters/869a471d865fca7e.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/la-gradiva/" target="_blank" rel="noopener">La Gradiva</a></h2>
     <p class="meta">
@@ -2941,19 +2428,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - EBM" data-group>
-        <h4>Film at Lincoln Center - EBM</h4>
-        <a class="time" data-start="2027-01-07T15:15" href="https://purchase.filmlinc.org/85830/85857" target="_blank" rel="noopener">3:15 pm</a><a class="time" data-start="2027-01-07T18:15" href="https://purchase.filmlinc.org/85830/85858" target="_blank" rel="noopener">6:15 pm</a><a class="time" data-start="2027-01-07T21:15" href="https://purchase.filmlinc.org/85830/85859" target="_blank" rel="noopener">9:15 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="The Land Before Time" data-group>
+  <article class="film" data-title="The Land Before Time" data-runtime="69" data-group>
     <img src="posters/8dbe7fa8afbd07c4.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000637-the-land-before-time/" target="_blank" rel="noopener">The Land Before Time</a></h2>
     <p class="meta">
@@ -2977,113 +2454,7 @@
     
   </article>
   
-  <article class="film" data-title="Last Action Hero" data-group>
-    <img src="posters/65307cc4c4fc511b.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005166-last-action-hero/" target="_blank" rel="noopener">Last Action Hero</a></h2>
-    <p class="meta">
-      <span>1993</span>
-      <span>130 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. John McTiernan</p>
-    
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-08T19:25" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31792" target="_blank" rel="noopener">7:25 pm</a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-09T22:15" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31803" target="_blank" rel="noopener">10:15 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Late Fame" data-group>
-    <img src="posters/b47632ef739c4168.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005174-late-fame/" target="_blank" rel="noopener">Late Fame</a></h2>
-    <p class="meta">
-      <span>2025</span>
-      <span>96 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Kent Jones</p>
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T14:45" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31810" target="_blank" rel="noopener">2:45 pm <small class="event">★ Q&amp;A</small></a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="The Leopard" data-group>
-    <img src="posters/b9bd6cb62bffa0f1.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999002419-the-leopard/" target="_blank" rel="noopener">The Leopard</a></h2>
-    <p class="meta">
-      <span>1963</span>
-      <span>186 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Luchino Visconti</p>
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-09T11:00" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31796" target="_blank" rel="noopener">11:00 am</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Leviathan" data-group>
-    <img src="posters/a053af1d744e9d0f.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005169-leviathan/" target="_blank" rel="noopener">Leviathan</a></h2>
-    <p class="meta">
-      <span>2014</span>
-      <span>140 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Andrey Zvyagintsev</p>
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-09T17:30" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31800" target="_blank" rel="noopener">5:30 pm <small class="event">★ Intro</small></a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Look Back" data-group>
+  <article class="film" data-title="Look Back" data-runtime="100" data-group>
     <img src="posters/7d950f9c3914a996.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/look-back/" target="_blank" rel="noopener">Look Back</a></h2>
     <p class="meta">
@@ -3167,7 +2538,7 @@
     
   </article>
   
-  <article class="film" data-title="Maddie&#39;s Secret" data-group>
+  <article class="film" data-title="Maddie&#39;s Secret" data-runtime="100" data-group>
     <img src="posters/24287da138b83a0c.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/maddies-secret/" target="_blank" rel="noopener">Maddie&#39;s Secret</a></h2>
     <p class="meta">
@@ -3191,31 +2562,7 @@
     
   </article>
   
-  <article class="film" data-title="The Magnificent Ambersons" data-group>
-    <img src="posters/f7c87497b151c891.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999000406-the-magnificent-ambersons/" target="_blank" rel="noopener">The Magnificent Ambersons</a></h2>
-    <p class="meta">
-      <span>1942</span>
-      <span>88 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Orson Welles</p>
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-09T20:15" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31804" target="_blank" rel="noopener">8:15 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Magnolia" data-group>
+  <article class="film" data-title="Magnolia" data-runtime="188" data-group>
     <img src="posters/54b642d73eec7b01.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001240-magnolia/" target="_blank" rel="noopener">Magnolia</a></h2>
     <p class="meta">
@@ -3249,137 +2596,7 @@
     
   </article>
   
-  <article class="film" data-title="The Man with a Shotgun" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/the-man-with-a-shotgun/" target="_blank" rel="noopener">The Man with a Shotgun</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-11" data-group>
-      <h3>Mon Jan 11</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-11T21:00" href="https://purchase.filmlinc.org/85714/85715" target="_blank" rel="noopener">9:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Marie Antoinette" data-group>
-    <img src="posters/acc9d4658964176a.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005164-marie-antoinette/" target="_blank" rel="noopener">Marie Antoinette</a></h2>
-    <p class="meta">
-      <span>2006</span>
-      <span>123 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Sofia Coppola</p>
-    
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-08T14:00" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31787" target="_blank" rel="noopener">2:00 pm</a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time sold-out" data-start="2027-01-09T13:15" href="https://metrograph.com/film/9999005164-marie-antoinette/" target="_blank" rel="noopener">1:15 pm <small>sold out</small></a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Marnie" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/marnie/" target="_blank" rel="noopener">Marnie</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-09T18:00" href="https://purchase.filmlinc.org/85702/85703" target="_blank" rel="noopener">6:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Martin" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/martin/" target="_blank" rel="noopener">Martin</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-09T21:00" href="https://purchase.filmlinc.org/85704/85705" target="_blank" rel="noopener">9:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Melvin and Howard" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/melvin-and-howard/" target="_blank" rel="noopener">Melvin and Howard</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-08T18:00" href="https://purchase.filmlinc.org/85694/85695" target="_blank" rel="noopener">6:00 pm <small>standby</small></a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Metropolitan" data-group>
+  <article class="film" data-title="Metropolitan" data-runtime="98" data-group>
     <img src="posters/cd9bfda28c3e5e4c.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999004611-metropolitan/" target="_blank" rel="noopener">Metropolitan</a></h2>
     <p class="meta">
@@ -3403,7 +2620,7 @@
     
   </article>
   
-  <article class="film" data-title="Millennium Mambo" data-group>
+  <article class="film" data-title="Millennium Mambo" data-runtime="107" data-group>
     <img src="posters/a46792a860776d63.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001804-millennium-mambo/" target="_blank" rel="noopener">Millennium Mambo</a></h2>
     <p class="meta">
@@ -3437,40 +2654,16 @@
     
   </article>
   
-  <article class="film" data-title="Mind Game" data-group>
-    <img src="posters/a96027f865a4fe47.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999001363-mind-game/" target="_blank" rel="noopener">Mind Game</a></h2>
+  <article class="film" data-title="Minotaur" data-runtime="" data-group>
+    
+    <h2><a href="https://www.filmlinc.org/films/minotaur/" target="_blank" rel="noopener">Minotaur</a></h2>
     <p class="meta">
-      <span>2004</span>
-      <span>103 min</span>
+      
+      
       
       
     </p>
-    <p class="credits">dir. Masaaki Yuasa</p>
     
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T21:45" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31859" target="_blank" rel="noopener">9:45 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Minotaur" data-group>
-    <img src="posters/ba47195e1fc78511.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005165-minotaur/" target="_blank" rel="noopener">Minotaur</a></h2>
-    <p class="meta">
-      <span>2026</span>
-      <span>135 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Andrey Zvyagintsev</p>
     
     
     <section data-day="2026-12-31" data-group>
@@ -3543,29 +2736,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - EBM" data-group>
-        <h4>Film at Lincoln Center - EBM</h4>
-        <a class="time" data-start="2027-01-07T12:15" href="https://purchase.filmlinc.org/85810/85848" target="_blank" rel="noopener">12:15 pm</a><a class="time" data-start="2027-01-07T16:00" href="https://purchase.filmlinc.org/85810/85849" target="_blank" rel="noopener">4:00 pm <small>Open Captions</small></a>
-      </div>
-      
-    </section>
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time sold-out" data-start="2027-01-08T19:10" href="https://metrograph.com/film/9999005165-minotaur/" target="_blank" rel="noopener">7:10 pm <small class="event">★ Q&amp;A</small> <small>sold out</small></a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Moolaadé" data-group>
+  <article class="film" data-title="Moolaadé" data-runtime="124" data-group>
     <img src="posters/8f3629b705cfc098.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005161-moolaade/" target="_blank" rel="noopener">Moolaadé</a></h2>
     <p class="meta">
@@ -3589,7 +2762,7 @@
     
   </article>
   
-  <article class="film" data-title="My Neighbor Totoro" data-group>
+  <article class="film" data-title="My Neighbor Totoro" data-runtime="86" data-group>
     <img src="posters/2eb3cd403ed8fc7f.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000143-my-neighbor-totoro/" target="_blank" rel="noopener">My Neighbor Totoro</a></h2>
     <p class="meta">
@@ -3611,19 +2784,9 @@
       
     </section>
     
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T11:00" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31808" target="_blank" rel="noopener">11:00 am</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Naza" data-group>
+  <article class="film" data-title="Naza" data-runtime="80" data-group>
     <img src="posters/3f278cd6afc82fe8.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/naza/" target="_blank" rel="noopener">Naza</a></h2>
     <p class="meta">
@@ -3707,7 +2870,7 @@
     
   </article>
   
-  <article class="film" data-title="No Home Movie" data-group>
+  <article class="film" data-title="No Home Movie" data-runtime="115" data-group>
     <img src="posters/38a8ec102be371bc.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000669-no-home-movie/" target="_blank" rel="noopener">No Home Movie</a></h2>
     <p class="meta">
@@ -3731,7 +2894,7 @@
     
   </article>
   
-  <article class="film" data-title="Nocturama" data-group>
+  <article class="film" data-title="Nocturama" data-runtime="130" data-group>
     <img src="posters/fcf278ceb624d44f.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000995-nocturama/" target="_blank" rel="noopener">Nocturama</a></h2>
     <p class="meta">
@@ -3755,7 +2918,7 @@
     
   </article>
   
-  <article class="film" data-title="Once Upon A Time In The West" data-group>
+  <article class="film" data-title="Once Upon A Time In The West" data-runtime="164" data-group>
     <img src="posters/bc320af17d6181cb.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001482-once-upon-a-time-in-the-west/" target="_blank" rel="noopener">Once Upon A Time In The West</a></h2>
     <p class="meta">
@@ -3779,31 +2942,7 @@
     
   </article>
   
-  <article class="film" data-title="One Plus One" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/one-plus-one/" target="_blank" rel="noopener">One Plus One</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-13" data-group>
-      <h3>Wed Jan 13</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-13T18:15" href="https://purchase.filmlinc.org/85720/85721" target="_blank" rel="noopener">6:15 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Parasite" data-group>
+  <article class="film" data-title="Parasite" data-runtime="132" data-group>
     <img src="posters/82c493087eb26e54.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005163-parasite/" target="_blank" rel="noopener">Parasite</a></h2>
     <p class="meta">
@@ -3825,19 +2964,9 @@
       
     </section>
     
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-08T16:35" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31790" target="_blank" rel="noopener">4:35 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Pather Panchali" data-group>
+  <article class="film" data-title="Pather Panchali" data-runtime="125" data-group>
     <img src="posters/c194e42cf33d753e.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999002990-pather-panchali/" target="_blank" rel="noopener">Pather Panchali</a></h2>
     <p class="meta">
@@ -3861,7 +2990,7 @@
     
   </article>
   
-  <article class="film" data-title="Phantom Thread" data-group>
+  <article class="film" data-title="Phantom Thread" data-runtime="130" data-group>
     <img src="posters/8859351982e4d59f.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001750-phantom-thread-35mm/" target="_blank" rel="noopener">Phantom Thread</a></h2>
     <p class="meta">
@@ -3903,43 +3032,9 @@
       
     </section>
     
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-08T16:30" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31795" target="_blank" rel="noopener">4:30 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Portrait of Jason" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/portrait-of-jason/" target="_blank" rel="noopener">Portrait of Jason</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-13" data-group>
-      <h3>Wed Jan 13</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-13T20:45" href="https://purchase.filmlinc.org/85722/85723" target="_blank" rel="noopener">8:45 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Possible Love" data-group>
+  <article class="film" data-title="Possible Love" data-runtime="164" data-group>
     <img src="posters/489f3e0c4a065ae6.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/possible-love/" target="_blank" rel="noopener">Possible Love</a></h2>
     <p class="meta">
@@ -4023,31 +3118,7 @@
     
   </article>
   
-  <article class="film" data-title="Predator" data-group>
-    <img src="posters/cf98affb3bceddf3.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999001721-predator-35mm/" target="_blank" rel="noopener">Predator</a></h2>
-    <p class="meta">
-      <span>1987</span>
-      <span>107 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. John McTiernan</p>
-    
-    
-    <section data-day="2027-01-08" data-group>
-      <h3>Fri Jan 8</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-08T22:40" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31793" target="_blank" rel="noopener">10:40 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Raise The Red Lantern" data-group>
+  <article class="film" data-title="Raise The Red Lantern" data-runtime="125" data-group>
     <img src="posters/5f52d1aa038c3558.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/raise-the-red-lantern" target="_blank" rel="noopener">Raise The Red Lantern</a></h2>
     <p class="meta">
@@ -4121,7 +3192,7 @@
     
   </article>
   
-  <article class="film" data-title="Remake" data-group>
+  <article class="film" data-title="Remake" data-runtime="114" data-group>
     <img src="posters/f0c0e1f4fe4c3581.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005123-remake/" target="_blank" rel="noopener">Remake</a></h2>
     <p class="meta">
@@ -4145,31 +3216,7 @@
     
   </article>
   
-  <article class="film" data-title="The Return" data-group>
-    <img src="posters/d28835b0644615cb.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005168-the-return/" target="_blank" rel="noopener">The Return</a></h2>
-    <p class="meta">
-      <span>2003</span>
-      <span>110 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Andrey Zvyagintsev</p>
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time sold-out" data-start="2027-01-09T14:35" href="https://metrograph.com/film/9999005168-the-return/" target="_blank" rel="noopener">2:35 pm <small class="event">★ Q&amp;A</small> <small>sold out</small></a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Rex: A Dinosaur&#39;s Story" data-group>
+  <article class="film" data-title="Rex: A Dinosaur&#39;s Story" data-runtime="106" data-group>
     <img src="posters/f4e17a088cca02e0.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005128-rex-a-dinosaurs-story/" target="_blank" rel="noopener">Rex: A Dinosaur&#39;s Story</a></h2>
     <p class="meta">
@@ -4193,31 +3240,7 @@
     
   </article>
   
-  <article class="film" data-title="The River" data-group>
-    <img src="posters/6f476d8a73402e17.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999003420-the-river/" target="_blank" rel="noopener">The River</a></h2>
-    <p class="meta">
-      <span>1997</span>
-      <span>118 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Tsai Ming-liang</p>
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T17:25" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31811" target="_blank" rel="noopener">5:25 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Rose" data-group>
+  <article class="film" data-title="Rose" data-runtime="94" data-group>
     <img src="posters/7bee14e314e0eb31.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/rose/" target="_blank" rel="noopener">Rose</a></h2>
     <p class="meta">
@@ -4301,31 +3324,7 @@
     
   </article>
   
-  <article class="film" data-title="Route One/USA" data-group>
-    <img src="posters/d531635c45f0fa78.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005175-route-one-usa/" target="_blank" rel="noopener">Route One/USA</a></h2>
-    <p class="meta">
-      <span>1990</span>
-      <span>254 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Robert Kramer</p>
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T17:15" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31817" target="_blank" rel="noopener">5:15 pm <small class="event">★ Intro</small></a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="The Sacrifice" data-group>
+  <article class="film" data-title="The Sacrifice" data-runtime="149" data-group>
     <img src="posters/afaf1976d9c5b579.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999003679-the-sacrifice/" target="_blank" rel="noopener">The Sacrifice</a></h2>
     <p class="meta">
@@ -4349,55 +3348,7 @@
     
   </article>
   
-  <article class="film" data-title="Scarface" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/scarface/" target="_blank" rel="noopener">Scarface</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-11" data-group>
-      <h3>Mon Jan 11</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-11T19:00" href="https://purchase.filmlinc.org/85712/85713" target="_blank" rel="noopener">7:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Sex Is Comedy" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/sex-is-comedy/" target="_blank" rel="noopener">Sex Is Comedy</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-09T13:00" href="https://purchase.filmlinc.org/85698/85699" target="_blank" rel="noopener">1:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="The Shining" data-group>
+  <article class="film" data-title="The Shining" data-runtime="146" data-group>
     <img src="posters/3a84e059d6a7af76.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://nitehawkcinema.com/prospectpark/movies/the-shining-1980/" target="_blank" rel="noopener">The Shining</a></h2>
     <p class="meta">
@@ -4421,7 +3372,7 @@
     
   </article>
   
-  <article class="film" data-title="Singin’ in the Rain" data-group>
+  <article class="film" data-title="Singin’ in the Rain" data-runtime="103" data-group>
     <img src="posters/3510afc45e99408a.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://nitehawkcinema.com/prospectpark/movies/singin-in-the-rain/" target="_blank" rel="noopener">Singin’ in the Rain</a></h2>
     <p class="meta">
@@ -4445,31 +3396,7 @@
     
   </article>
   
-  <article class="film" data-title="Sleeping Beauty" data-group>
-    <img src="posters/c8f476d0e0ff776c.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999004379-sleeping-beauty/" target="_blank" rel="noopener">Sleeping Beauty</a></h2>
-    <p class="meta">
-      <span>1959</span>
-      <span>75 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Clyde Geronimi, Les Clark, Eric Larson</p>
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-10T11:00" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31807" target="_blank" rel="noopener">11:00 am</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Snowpiercer" data-group>
+  <article class="film" data-title="Snowpiercer" data-runtime="126" data-group>
     <img src="posters/eaee556eeb0c79b8.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999002287-snowpiercer-35mm/" target="_blank" rel="noopener">Snowpiercer</a></h2>
     <p class="meta">
@@ -4493,7 +3420,7 @@
     
   </article>
   
-  <article class="film" data-title="So This Is Paris" data-group>
+  <article class="film" data-title="So This Is Paris" data-runtime="80" data-group>
     <img src="posters/cdd4dc122ea1c59a.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/so-this-is-paris-silent-lubitsch" target="_blank" rel="noopener">So This Is Paris</a></h2>
     <p class="meta">
@@ -4517,7 +3444,7 @@
     
   </article>
   
-  <article class="film" data-title="Sorcerer" data-group>
+  <article class="film" data-title="Sorcerer" data-runtime="121" data-group>
     <img src="posters/841216f1ea8cdd33.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000862-sorcerer/" target="_blank" rel="noopener">Sorcerer</a></h2>
     <p class="meta">
@@ -4541,31 +3468,7 @@
     
   </article>
   
-  <article class="film" data-title="The Spider&#39;s Stratagem" data-group>
-    <img src="posters/44c20844464d625d.webp" alt="" loading="lazy" decoding="async">
-    <h2><a href="https://metrograph.com/film/9999005170-the-spiders-stratagem/" target="_blank" rel="noopener">The Spider&#39;s Stratagem</a></h2>
-    <p class="meta">
-      <span>1970</span>
-      <span>100 min</span>
-      
-      
-    </p>
-    <p class="credits">dir. Bernardo Bertolucci</p>
-    
-    
-    <section data-day="2027-01-09" data-group>
-      <h3>Sat Jan 9</h3>
-      
-      <div class="venue" data-theater="Metrograph" data-group>
-        <h4>Metrograph</h4>
-        <a class="time" data-start="2027-01-09T20:20" href="https://t.metrograph.com/Ticketing/visSelectTickets.aspx?cinemacode=9999&amp;txtSessionId=31801" target="_blank" rel="noopener">8:20 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Stalker" data-group>
+  <article class="film" data-title="Stalker" data-runtime="163" data-group>
     <img src="posters/8b90f58b27042273.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999001012-stalker/" target="_blank" rel="noopener">Stalker</a></h2>
     <p class="meta">
@@ -4599,7 +3502,7 @@
     
   </article>
   
-  <article class="film" data-title="Steal This Story, Please!" data-group>
+  <article class="film" data-title="Steal This Story, Please!" data-runtime="98" data-group>
     <img src="posters/318eb3998d2e75a4.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/steal-this-story-please/" target="_blank" rel="noopener">Steal This Story, Please!</a></h2>
     <p class="meta">
@@ -4623,7 +3526,7 @@
     
   </article>
   
-  <article class="film" data-title="Tabu: A Story of the South Seas" data-group>
+  <article class="film" data-title="Tabu: A Story of the South Seas" data-runtime="86" data-group>
     <img src="posters/9ba2178c5f0037ab.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005160-tabu-a-story-of-the-south-seas/" target="_blank" rel="noopener">Tabu: A Story of the South Seas</a></h2>
     <p class="meta">
@@ -4657,7 +3560,7 @@
     
   </article>
   
-  <article class="film" data-title="A Tale of Winter" data-group>
+  <article class="film" data-title="A Tale of Winter" data-runtime="114" data-group>
     <img src="posters/55602db79f124e08.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999002457-a-tale-of-winter/" target="_blank" rel="noopener">A Tale of Winter</a></h2>
     <p class="meta">
@@ -4691,7 +3594,7 @@
     
   </article>
   
-  <article class="film" data-title="Taxi Driver" data-group>
+  <article class="film" data-title="Taxi Driver" data-runtime="113" data-group>
     <img src="posters/52244af6dedd4be0.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000036-taxi-driver/" target="_blank" rel="noopener">Taxi Driver</a></h2>
     <p class="meta">
@@ -4715,7 +3618,7 @@
     
   </article>
   
-  <article class="film" data-title="Tender Loving Care" data-group>
+  <article class="film" data-title="Tender Loving Care" data-runtime="107" data-group>
     <img src="posters/ca4da6a90bf45873.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/villageeast/movies/details/tender-loving-care" target="_blank" rel="noopener">Tender Loving Care</a></h2>
     <p class="meta">
@@ -4797,19 +3700,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Village East by Angelika" data-group>
-        <h4>Village East by Angelika</h4>
-        <a class="time" data-start="2027-01-07T11:00" href="https://angelikafilmcenter.com/villageeast/sessions/85681/HO00009413" target="_blank" rel="noopener">11:00 am</a><a class="time" data-start="2027-01-07T13:25" href="https://angelikafilmcenter.com/villageeast/sessions/85682/HO00009413" target="_blank" rel="noopener">1:25 pm</a><a class="time" data-start="2027-01-07T17:30" href="https://angelikafilmcenter.com/villageeast/sessions/85687/HO00009413" target="_blank" rel="noopener">5:30 pm</a><a class="time" data-start="2027-01-07T20:00" href="https://angelikafilmcenter.com/villageeast/sessions/85683/HO00009413" target="_blank" rel="noopener">8:00 pm</a><a class="time" data-start="2027-01-07T22:30" href="https://angelikafilmcenter.com/villageeast/sessions/85684/HO00009413" target="_blank" rel="noopener">10:30 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Thief" data-group>
+  <article class="film" data-title="Thief" data-runtime="122" data-group>
     <img src="posters/2a5c45c401e0388b.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000974-thief/" target="_blank" rel="noopener">Thief</a></h2>
     <p class="meta">
@@ -4843,7 +3736,7 @@
     
   </article>
   
-  <article class="film" data-title="To Hold A Mountain" data-group>
+  <article class="film" data-title="To Hold A Mountain" data-runtime="" data-group>
     <img src="posters/507e6634b1654de9.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/to-hold-a-mountain" target="_blank" rel="noopener">To Hold A Mountain</a></h2>
     <p class="meta">
@@ -4927,7 +3820,7 @@
     
   </article>
   
-  <article class="film" data-title="The Train" data-group>
+  <article class="film" data-title="The Train" data-runtime="133" data-group>
     <img src="posters/ba9e93a5cfbbc464.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005155-the-train/" target="_blank" rel="noopener">The Train</a></h2>
     <p class="meta">
@@ -4951,7 +3844,7 @@
     
   </article>
   
-  <article class="film" data-title="The Tree of Life" data-group>
+  <article class="film" data-title="The Tree of Life" data-runtime="139" data-group>
     <img src="posters/6f6dc75c30b90db8.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999005154-the-tree-of-life/" target="_blank" rel="noopener">The Tree of Life</a></h2>
     <p class="meta">
@@ -4975,7 +3868,7 @@
     
   </article>
   
-  <article class="film" data-title="Trouble Every Day" data-group>
+  <article class="film" data-title="Trouble Every Day" data-runtime="101" data-group>
     <img src="posters/79a3a407e2872fc5.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://www.ifccenter.com/films/trouble-every-day/" target="_blank" rel="noopener">Trouble Every Day</a></h2>
     <p class="meta">
@@ -5009,7 +3902,7 @@
     
   </article>
   
-  <article class="film" data-title="Trouble In Paradise" data-group>
+  <article class="film" data-title="Trouble In Paradise" data-runtime="83" data-group>
     <img src="posters/d1916a04b9521699.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/trouble-in-paradise" target="_blank" rel="noopener">Trouble In Paradise</a></h2>
     <p class="meta">
@@ -5033,7 +3926,7 @@
     
   </article>
   
-  <article class="film" data-title="The Umbrellas of Cherbourg" data-group>
+  <article class="film" data-title="The Umbrellas of Cherbourg" data-runtime="92" data-group>
     <img src="posters/e955cefd761024e2.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999000606-the-umbrellas-of-cherbourg/" target="_blank" rel="noopener">The Umbrellas of Cherbourg</a></h2>
     <p class="meta">
@@ -5057,7 +3950,7 @@
     
   </article>
   
-  <article class="film" data-title="Un Flic" data-group>
+  <article class="film" data-title="Un Flic" data-runtime="100" data-group>
     <img src="posters/02975d1677514b52.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://filmforum.org/film/un-flic" target="_blank" rel="noopener">Un Flic</a></h2>
     <p class="meta">
@@ -5131,7 +4024,7 @@
     
   </article>
   
-  <article class="film" data-title="Under The Skin" data-group>
+  <article class="film" data-title="Under The Skin" data-runtime="108" data-group>
     <img src="posters/8a931d29a6d9d796.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://metrograph.com/film/9999003246-under-the-skin/" target="_blank" rel="noopener">Under The Skin</a></h2>
     <p class="meta">
@@ -5165,7 +4058,7 @@
     
   </article>
   
-  <article class="film" data-title="Werwulf" data-group>
+  <article class="film" data-title="Werwulf" data-runtime="120" data-group>
     <img src="posters/f1d433f4ed8731a3.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/villageeast/movies/details/werwulf-in-35mm" target="_blank" rel="noopener">Werwulf</a></h2>
     <p class="meta">
@@ -5262,19 +4155,9 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Village East by Angelika" data-group>
-        <h4>Village East by Angelika</h4>
-        <a class="time" data-start="2027-01-07T11:00" href="https://angelikafilmcenter.com/villageeast/sessions/85506/HO00009307" target="_blank" rel="noopener">11:00 am <small>35mm</small></a><a class="time" data-start="2027-01-07T13:45" href="https://angelikafilmcenter.com/villageeast/sessions/85507/HO00009307" target="_blank" rel="noopener">1:45 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T15:50" href="https://angelikafilmcenter.com/villageeast/sessions/85677/HO00009303" target="_blank" rel="noopener">3:50 pm</a><a class="time" data-start="2027-01-07T16:35" href="https://angelikafilmcenter.com/villageeast/sessions/85508/HO00009307" target="_blank" rel="noopener">4:35 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T18:30" href="https://angelikafilmcenter.com/villageeast/sessions/85675/HO00009304" target="_blank" rel="noopener">6:30 pm <small>Open Captions</small></a><a class="time" data-start="2027-01-07T19:30" href="https://angelikafilmcenter.com/villageeast/sessions/85509/HO00009307" target="_blank" rel="noopener">7:30 pm <small>35mm</small></a><a class="time" data-start="2027-01-07T22:20" href="https://angelikafilmcenter.com/villageeast/sessions/85510/HO00009307" target="_blank" rel="noopener">10:20 pm <small>35mm</small></a>
-      </div>
-      
-    </section>
-    
   </article>
   
-  <article class="film" data-title="Wild Horse Nine" data-group>
+  <article class="film" data-title="Wild Horse Nine" data-runtime="118" data-group>
     <img src="posters/8ac509592f666dff.webp" alt="" loading="lazy" decoding="async">
     <h2><a href="https://angelikafilmcenter.com/nyc/movies/details/wild-horse-nine" target="_blank" rel="noopener">Wild Horse Nine</a></h2>
     <p class="meta">
@@ -5356,69 +4239,11 @@
       
     </section>
     
-    <section data-day="2027-01-07" data-group>
-      <h3>Thu Jan 7</h3>
-      
-      <div class="venue" data-theater="Angelika Film Center" data-group>
-        <h4>Angelika Film Center</h4>
-        <a class="time" data-start="2027-01-07T10:00" href="https://angelikafilmcenter.com/nyc/sessions/84493/HO00009164" target="_blank" rel="noopener">10:00 am</a><a class="time" data-start="2027-01-07T12:35" href="https://angelikafilmcenter.com/nyc/sessions/84492/HO00009164" target="_blank" rel="noopener">12:35 pm</a><a class="time" data-start="2027-01-07T15:20" href="https://angelikafilmcenter.com/nyc/sessions/84489/HO00009164" target="_blank" rel="noopener">3:20 pm</a><a class="time" data-start="2027-01-07T18:05" href="https://angelikafilmcenter.com/nyc/sessions/84488/HO00009164" target="_blank" rel="noopener">6:05 pm</a><a class="time" data-start="2027-01-07T20:50" href="https://angelikafilmcenter.com/nyc/sessions/84485/HO00009164" target="_blank" rel="noopener">8:50 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Workers, Peasants" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/workers-peasants/" target="_blank" rel="noopener">Workers, Peasants</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-11" data-group>
-      <h3>Mon Jan 11</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-11T14:00" href="https://purchase.filmlinc.org/85710/85711" target="_blank" rel="noopener">2:00 pm</a>
-      </div>
-      
-    </section>
-    
-  </article>
-  
-  <article class="film" data-title="Youth (Spring)" data-group>
-    
-    <h2><a href="https://www.filmlinc.org/films/youth-spring/" target="_blank" rel="noopener">Youth (Spring)</a></h2>
-    <p class="meta">
-      
-      
-      
-      
-    </p>
-    
-    
-    
-    <section data-day="2027-01-10" data-group>
-      <h3>Sun Jan 10</h3>
-      
-      <div class="venue" data-theater="Film at Lincoln Center - Walter Reade" data-group>
-        <h4>Film at Lincoln Center - Walter Reade</h4>
-        <a class="time" data-start="2027-01-10T20:15" href="https://purchase.filmlinc.org/85708/85709" target="_blank" rel="noopener">8:15 pm</a>
-      </div>
-      
-    </section>
-    
   </article>
   
 </div>
 
-      <p class="empty" id="empty" hidden>Nothing to show. Try another day, theater or title.</p>
+      <p class="empty" id="empty" hidden>Nothing to show. Try another day, theater, length or title.</p>
     </main>
     <footer>showtimes updated daily ~ check theater sites for latest info</footer>
   </div>

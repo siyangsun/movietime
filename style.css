@@ -22,6 +22,10 @@ nav a[aria-current], button[aria-pressed="true"] { background: var(--primary); b
 #search { display: block; width: 100%; max-width: 22rem; margin: 0 auto .4rem; font: inherit; font-size: 1rem; padding: .35rem .75rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .chips { display: flex; gap: .4rem; overflow-x: auto; padding: .2rem; }
 .chips button { flex: none; }
+button:disabled { opacity: .4; cursor: default; }
+.chips.theaters { flex-wrap: wrap; justify-content: center; gap: .25rem; }
+.theaters button { font-size: .75rem; padding: .1rem .55rem; border-radius: 10px; }
+.theaters .bulk { border-style: dashed; background: none; }
 @media (min-width: 601px) { .chips { flex-wrap: wrap; justify-content: center; } }
 
 .films { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1rem; margin-top: 1rem; align-items: start; }
@@ -44,7 +48,8 @@ nav a[aria-current], button[aria-pressed="true"] { background: var(--primary); b
 
 .day h2 { margin: 1.25rem 0 .5rem; }
 .timeline { list-style: none; background: var(--surface); border: 2px solid var(--border); border-radius: 15px; }
-.timeline li { display: grid; grid-template-columns: 11rem 1fr auto; gap: .75rem; align-items: baseline; padding: .4rem .75rem; border-bottom: 1px dotted var(--border); }
+.timeline li { display: grid; grid-template-columns: 44px 9rem 1fr auto; gap: .75rem; align-items: center; padding: .4rem .75rem; border-bottom: 1px dotted var(--border); }
+.timeline img { width: 44px; height: 66px; object-fit: cover; border-radius: 6px; }
 .timeline li:last-child { border-bottom: 0; }
 .timeline .time { justify-self: start; white-space: normal; }
 .timeline .where { font-size: .875rem; color: var(--secondary); text-align: right; }
@@ -59,7 +64,8 @@ footer { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 2p
   .meta span { margin: 0 .25rem 0 0; }
   .film section { clear: left; }
   .container { margin: 0; border: 0; padding: .75rem; }
-  .timeline li { grid-template-columns: 6.5rem 1fr; }
+  .timeline li { grid-template-columns: 44px 6.5rem 1fr; column-gap: .5rem; row-gap: 0; }
+  .timeline img, .timeline .no-poster { grid-row: span 2; }
   .timeline .time { grid-row: span 2; align-self: start; }
-  .timeline .where { grid-column: 2; text-align: left; }
+  .timeline .where { grid-column: 3; text-align: left; }
 }
