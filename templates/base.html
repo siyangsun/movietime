@@ -34,6 +34,11 @@
       <div class="chips" role="group" aria-label="Day">
         {% for day in days %}<button type="button" data-pick-day="{{ day }}">{{ day|day_label }}</button>{% endfor %}
       </div>
+      <div class="chips theaters" role="group" aria-label="Film length">
+        <button type="button" data-pick-length="0-89">under 90 min</button>
+        <button type="button" data-pick-length="90-120">90–120 min</button>
+        <button type="button" data-pick-length="121-999">over 2 hours</button>
+      </div>
       <div class="chips theaters" role="group" aria-label="Theaters">
         {% for theater in theaters %}<button type="button" data-pick-theater="{{ theater }}" title="{{ theater }}">{{ short_names.get(theater, theater) }}</button>{% endfor %}
         <button type="button" class="bulk" data-pick-all="on">select all</button>
@@ -50,7 +55,7 @@
 
     <main>
       {% block content %}{% endblock %}
-      <p class="empty" id="empty" hidden>Nothing to show. Try another day, theater or title.</p>
+      <p class="empty" id="empty" hidden>Nothing to show. Try another day, theater, length or title.</p>
     </main>
     <footer>showtimes updated daily ~ check theater sites for latest info</footer>
   </div>

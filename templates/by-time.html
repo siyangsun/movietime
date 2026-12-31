@@ -7,7 +7,7 @@
   <h2>{{ day|day_label }}</h2>
   <ul class="timeline">
     {% for s, film in pairs %}
-    <li data-title="{{ film.title }}" data-theater="{{ s.theater }}" data-group>
+    <li data-title="{{ film.title }}" data-theater="{{ s.theater }}" data-runtime="{{ film.runtime or '' }}" data-group>
       {% if film.poster %}<img src="{{ film.poster }}" alt="" width="44" height="66" loading="lazy" decoding="async">{% else %}<span class="no-poster"></span>{% endif %}
       {{ time(s, s.start|clock) }}
       <span class="title">{{ film.title }}</span>
