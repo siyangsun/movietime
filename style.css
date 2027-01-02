@@ -19,12 +19,15 @@ nav a[aria-current], button[aria-pressed="true"] { background: var(--primary); b
 .updated { font-size: .875rem; color: var(--secondary); margin-top: .5rem; }
 .warning { color: var(--warning); border: 1px dashed var(--warning); border-radius: 12px; padding: .5rem 1rem; margin-top: .75rem; }
 .controls { position: sticky; top: 0; z-index: 1; background: var(--background); padding: .75rem 0; }
-#search { display: block; width: 100%; max-width: 22rem; margin: 0 auto .4rem; font: inherit; font-size: 1rem; padding: .35rem .75rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.finders { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-bottom: .4rem; }
+#search { flex: 1 1 6rem; min-width: 0; max-width: 22rem; }
+#search, select { font: inherit; font-size: .875rem; padding: .35rem .75rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .chips { display: flex; gap: .4rem; overflow-x: auto; padding: .2rem; }
 .chips button { flex: none; }
 button:disabled { opacity: .4; cursor: default; }
 .chips.theaters { flex-wrap: wrap; justify-content: center; gap: .25rem; }
 .theaters button { font-size: .75rem; padding: .1rem .55rem; border-radius: 10px; }
+.theaters select { font-size: .75rem; padding: .1rem .3rem; border-radius: 10px; }
 .theaters .bulk { border-style: dashed; background: none; }
 @media (min-width: 601px) { .chips { flex-wrap: wrap; justify-content: center; } }
 
@@ -53,10 +56,13 @@ button:disabled { opacity: .4; cursor: default; }
 .timeline li:last-child { border-bottom: 0; }
 .timeline .time { justify-self: start; white-space: normal; }
 .timeline .where { font-size: .875rem; color: var(--secondary); text-align: right; }
+.time .end { opacity: .8; }
+button.star, button.star[aria-pressed="true"] { border: 0; background: none; color: var(--accent); font-size: 1.1rem; padding: 0 .25rem; vertical-align: middle; }
 .empty { text-align: center; font-style: italic; padding: 2rem; }
 footer { text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 2px dotted var(--border); font-size: .875rem; color: var(--secondary); }
 
 @media (max-width: 600px) {
+  #search { font-size: 1rem; }
   /* Poster beside the details, showtimes underneath. */
   .film { display: flow-root; text-align: left; padding: .75rem; }
   .film img { float: left; width: 96px; margin: 0 .75rem .25rem 0; border-width: 2px; }

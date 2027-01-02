@@ -31,6 +31,27 @@
     return !(n > 0 && n >= low && n <= high);
   };
 
+  const tag = document.getElementById('tag');  // absent when nothing is tagged
+  const by = document.getElementById('by');
+  if (tag) tag.value = params.get('tag') || '';
+  by.value = params.get('by') || '';
+
+  // Stars live in this browser only, so they stay out of the shared address.
+  const stars = new Set();
+  let starredOnly = false;
+  try {
+    (JSON.parse(localStorage.getItem('starred')) || []).forEach(title => stars.add(title));
+    starredOnly = localStorage.getItem('starredOnly') === '1';
+  } catch (e) {}
+  const starButtons = [...document.querySelectorAll('[data-star]')];
+  const starredButton = document.getElementById('starred');
+  const saveStars = () => {
+    try {
+      localStorage.setItem('starred', JSON.stringify([...stars]));
+      localStorage.setItem('starredOnly', starredOnly ? '1' : '');
+    } catch (e) {}
+  };
+
   const jumpButtons = [...document.querySelectorAll('[data-jump]')];
   // First showtime on screen that starts within a button's part of the day.
   const firstIn = button => times.find(t => {
@@ -44,6 +65,8 @@
     off.forEach(name => query.append('hide', name));
     if (search.value) query.set('q', search.value);
     if (length) query.set('len', length);
+    if (tag && tag.value) query.set('tag', tag.value);
+    if (by.value) query.set('by', by.value);
     const suffix = query.toString() ? '?' + query : '';
     history.replaceState(null, '', location.pathname + suffix);
     // Carry the same filters across to the other view.
@@ -52,22 +75,29 @@
 
   function apply() {
     const now = nycNow();
-    times.forEach(t => { t.hidden = t.dataset.start < now; });
+    // A showing with no known runtime can't promise to be over by anything.
+    times.forEach(t => {
+      t.hidden = t.dataset.start < now ||
+        (!!tag && !!tag.value && !t.dataset.tags.split(',').includes(tag.value)) ||
+        (!!by.value && !(Number(t.dataset.end) <= Number(by.value)));
+    });
 
     const age = Math.floor((Date.now() - new Date(document.body.dataset.built)) / 864e5);
     const stale = document.getElementById('stale');
     stale.textContent = `These listings are ${age} days old. Check the theater before you go.`;
     stale.hidden = age < 2;
 
-    const upcoming = new Set(times.filter(t => !t.hidden).map(t => t.dataset.start.slice(0, 10)));
+    const upcoming = new Set(times.filter(t => t.dataset.start >= now).map(t => t.dataset.start.slice(0, 10)));
     dayButtons.forEach(b => { b.hidden = !upcoming.has(b.dataset.pickDay); });
     const day = upcoming.has(picked) ? picked : [...upcoming].sort()[0];
     const query = plain(search.value.trim());
 
-    // A search looks across every day.
-    document.querySelectorAll('[data-day]').forEach(el => { el.dataset.off = !query && el.dataset.day !== day; });
+    // A search or the starred list looks across every day.
+    const everyDay = !!query || starredOnly;
+    document.querySelectorAll('[data-day]').forEach(el => { el.dataset.off = !everyDay && el.dataset.day !== day; });
     document.querySelectorAll('[data-title], [data-theater]').forEach(el => {
       el.dataset.off = off.has(el.dataset.theater) || wrongLength(el.dataset.runtime) ||
+        (starredOnly && el.dataset.title !== undefined && !stars.has(el.dataset.title)) ||
         (!!query && el.dataset.title !== undefined && !plain(el.dataset.title).includes(query));
     });
     // Unhide every group before judging any, or the last view's hidden parents
@@ -81,14 +111,23 @@
     });
     document.getElementById('empty').hidden = !!document.querySelector('main [data-group]:not([hidden])');
     jumpButtons.forEach(b => { b.disabled = !firstIn(b); });
-    dayButtons.forEach(b => b.setAttribute('aria-pressed', !query && b.dataset.pickDay === day));
+    dayButtons.forEach(b => b.setAttribute('aria-pressed', !everyDay && b.dataset.pickDay === day));
     lengthButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.pickLength === length));
     theaterButtons.forEach(b => b.setAttribute('aria-pressed', !off.has(b.dataset.pickTheater)));
+    starredButton.setAttribute('aria-pressed', starredOnly);
+    starButtons.forEach(b => {
+      const on = stars.has(b.dataset.star);
+      b.hidden = false;
+      b.textContent = on ? '★' : '☆';
+      b.setAttribute('aria-pressed', on);
+    });
   }
 
   dayButtons.forEach(b => b.addEventListener('click', () => {
     picked = b.dataset.pickDay;
     search.value = '';
+    starredOnly = false;
+    saveStars();
     share();
     apply();
   }));
@@ -119,6 +158,18 @@
     apply();
   }));
   search.addEventListener('input', () => { share(); apply(); });
+  [tag, by].forEach(s => s && s.addEventListener('change', () => { share(); apply(); }));
+  starButtons.forEach(b => b.addEventListener('click', () => {
+    const title = b.dataset.star;
+    stars.has(title) ? stars.delete(title) : stars.add(title);
+    saveStars();
+    apply();
+  }));
+  starredButton.addEventListener('click', () => {
+    starredOnly = !starredOnly;
+    saveStars();
+    apply();
+  });
 
   document.getElementById('controls').hidden = false;
   share();
