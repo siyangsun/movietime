@@ -38,6 +38,13 @@ class BuildTests(unittest.TestCase):
                 self.assertNotIn('<b>X</b>', html)
                 self.assertIn('Metrograph', html)
 
+    def test_tags_and_end_times(self):
+        s = show('A', start='2026-12-30T23:00', format='35mm, DCP', event='Q&A')
+        self.assertEqual(build.tags(s), ['35mm', 'Q&A'])
+        self.assertEqual(build.end_minutes(s, '90'), 24 * 60 + 30)
+        self.assertEqual(build.clock_minutes(24 * 60 + 30), '12:30 am')
+        self.assertIsNone(build.end_minutes(s, None))
+
     def test_check_flags_missing_and_thin_theaters(self):
         week = [show('A', t, f'2026-12-{d}T20:00') for t in scrapers.THEATERS for d in (29, 30, 31)]
         self.assertEqual(scrapers.check(week), ([], []))

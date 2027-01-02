@@ -30,7 +30,14 @@
     </header>
 
     <div class="controls" id="controls" hidden>
-      <input type="search" id="search" placeholder="search films" aria-label="Search films by title">
+      <div class="finders">
+        <input type="search" id="search" placeholder="search films" aria-label="Search films by title">
+        <select id="by" aria-label="Over by, not counting trailers">
+          <option value="">ends any time</option>
+          {% for hour in (19, 20, 21, 22, 23, 24) %}<option value="{{ hour * 60 }}">over by {{ (hour * 60)|clock_minutes|replace(':00', '') }}</option>{% endfor %}
+        </select>
+        <button type="button" id="starred" aria-pressed="false">★ starred</button>
+      </div>
       <div class="chips" role="group" aria-label="Day">
         {% for day in days %}<button type="button" data-pick-day="{{ day }}">{{ day|day_label }}</button>{% endfor %}
       </div>
@@ -43,6 +50,10 @@
         {% for theater in theaters %}<button type="button" data-pick-theater="{{ theater }}" title="{{ theater }}">{{ short_names.get(theater, theater) }}</button>{% endfor %}
         <button type="button" class="bulk" data-pick-all="on">select all</button>
         <button type="button" class="bulk" data-pick-all="off">deselect all</button>
+        {% if tags %}<select id="tag" aria-label="Format or event">
+          <option value="">any format</option>
+          {% for tag in tags %}<option>{{ tag }}</option>{% endfor %}
+        </select>{% endif %}
       </div>
       {% if page == 'by-time.html' %}
       <div class="chips" role="group" aria-label="Skip to time of day">
@@ -55,7 +66,7 @@
 
     <main>
       {% block content %}{% endblock %}
-      <p class="empty" id="empty" hidden>Nothing to show. Try another day, theater, length or title.</p>
+      <p class="empty" id="empty" hidden>Nothing to show. Try another day, or loosen the filters.</p>
     </main>
     <footer>showtimes updated daily ~ check theater sites for latest info</footer>
   </div>

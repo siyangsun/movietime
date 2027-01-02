@@ -1,3 +1,8 @@
-{% macro time(s, label) -%}
-<a class="time{% if s.sold_out %} sold-out{% endif %}" data-start="{{ s.start }}" {% if s.url %}href="{{ s.url }}" target="_blank" rel="noopener"{% endif %}>{{ label }}{% if s.format %} <small>{{ s.format }}</small>{% endif %}{% if s.event %} <small class="event">★ {{ s.event }}</small>{% endif %}{% if s.sold_out %} <small>sold out</small>{% endif %}{% if s.standby %} <small>standby</small>{% endif %}</a>
+{% macro time(s, label, runtime) -%}
+{%- set end = end_minutes(s, runtime) -%}
+<a class="time{% if s.sold_out %} sold-out{% endif %}" data-start="{{ s.start }}" data-tags="{{ tags(s)|join(',') }}" {% if end %}data-end="{{ end }}" {% endif %}{% if s.url %}href="{{ s.url }}" target="_blank" rel="noopener"{% endif %}>{{ label }}{% if end %} <small class="end">–{{ end|clock_minutes }}</small>{% endif %}{% if s.format %} <small>{{ s.format }}</small>{% endif %}{% if s.event %} <small class="event">★ {{ s.event }}</small>{% endif %}{% if s.sold_out %} <small>sold out</small>{% endif %}{% if s.standby %} <small>standby</small>{% endif %}</a>
+{%- endmacro %}
+
+{% macro star(title) -%}
+<button type="button" class="star" data-star="{{ title }}" aria-label="Star {{ title }}" aria-pressed="false" hidden>☆</button>
 {%- endmacro %}

@@ -67,6 +67,30 @@ def day_label(day):
     return f'{d:%a %b} {d.day}'
 
 
+# Formats and events worth filtering on, in menu order.
+TAGS = ('35mm', '70mm', '16mm', 'Q&A', 'Intro', 'Special', 'Open Captions')
+
+
+def tags(s):
+    found = f"{s.get('format', '')}, {s.get('event', '')}".split(', ')
+    return [t for t in TAGS if t in found]
+
+
+def end_minutes(s, runtime):
+    """Minutes from the start day's midnight to the film's end (past 1440 is next day), or None.
+
+    ponytail: listed runtime only, so trailers make the real end later.
+    """
+    if not str(runtime or '').isdigit() or not int(runtime):
+        return None
+    start = datetime.fromisoformat(s['start'])
+    return start.hour * 60 + start.minute + int(runtime)
+
+
+def clock_minutes(minutes):
+    return clock(f'2000-01-01T{minutes // 60 % 24:02}:{minutes % 60:02}')
+
+
 def nest(items, key):
     """Ordered {key(item): [items]}."""
     out = {}
@@ -93,10 +117,12 @@ def render(showings, failed, out_dir, now=None, local_posters=False):
                         for day, items in nest(film['showings'], lambda s: s['start'][:10]).items()}
 
     env = Environment(loader=FileSystemLoader(ROOT / 'templates'), autoescape=True)
-    env.filters.update(clock=clock, day_label=day_label)
+    env.filters.update(clock=clock, day_label=day_label, clock_minutes=clock_minutes)
+    env.globals.update(tags=tags, end_minutes=end_minutes)
     context = {
         'films': films,
         'timeline': nest(by_film, lambda pair: pair[0]['start'][:10]),
+        'tags': [t for t in TAGS if any(t in tags(s) for s in showings)],
         'days': sorted({s['start'][:10] for s in showings}),
         'theaters': [t for t in scrapers.THEATERS if any(s['theater'] == t for s in showings)],
         'failed': failed,

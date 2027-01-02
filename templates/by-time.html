@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "showtime.html" import time %}
+{% from "showtime.html" import time, star %}
 {% block title %}it's movie time! by time{% endblock %}
 {% block content %}
 {% for day, pairs in timeline.items() %}
@@ -9,8 +9,8 @@
     {% for s, film in pairs %}
     <li data-title="{{ film.title }}" data-theater="{{ s.theater }}" data-runtime="{{ film.runtime or '' }}" data-group>
       {% if film.poster %}<img src="{{ film.poster }}" alt="" width="44" height="66" loading="lazy" decoding="async">{% else %}<span class="no-poster"></span>{% endif %}
-      {{ time(s, s.start|clock) }}
-      <span class="title">{{ film.title }}</span>
+      {{ time(s, s.start|clock, film.runtime) }}
+      <span class="title">{{ film.title }} {{ star(film.title) }}</span>
       <span class="where">{{ s.theater }}</span>
     </li>
     {% endfor %}

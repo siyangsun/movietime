@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% from "showtime.html" import time %}
+{% from "showtime.html" import time, star %}
 {% block title %}it's movie time!{% endblock %}
 {% block content %}
 <div class="films">
   {% for film in films %}
   <article class="film" data-title="{{ film.title }}" data-runtime="{{ film.runtime or '' }}" data-group>
     {% if film.poster %}<img src="{{ film.poster }}" alt="" loading="lazy" decoding="async">{% endif %}
-    <h2>{% if film.film_url %}<a href="{{ film.film_url }}" target="_blank" rel="noopener">{{ film.title }}</a>{% else %}{{ film.title }}{% endif %}</h2>
+    <h2>{% if film.film_url %}<a href="{{ film.film_url }}" target="_blank" rel="noopener">{{ film.title }}</a>{% else %}{{ film.title }}{% endif %} {{ star(film.title) }}</h2>
     <p class="meta">
       {% if film.year %}<span>{{ film.year }}</span>{% endif %}
       {% if film.runtime %}<span>{{ film.runtime }} min</span>{% endif %}
@@ -21,7 +21,7 @@
       {% for theater, showings in venues.items() %}
       <div class="venue" data-theater="{{ theater }}" data-group>
         <h4>{{ theater }}</h4>
-        {% for s in showings %}{{ time(s, s.start|clock) }}{% endfor %}
+        {% for s in showings %}{{ time(s, s.start|clock, film.runtime) }}{% endfor %}
       </div>
       {% endfor %}
     </section>
